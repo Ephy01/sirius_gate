@@ -24,7 +24,9 @@ export type EmitTelemetry = (
 export function telemetryText(value: string) {
   const encoder = new TextEncoder();
   const originalByteLength = encoder.encode(value).byteLength;
-  const originalJsonByteLength = encoder.encode(JSON.stringify(value)).byteLength;
+  const originalJsonByteLength = encoder.encode(
+    JSON.stringify(value),
+  ).byteLength;
   if (originalJsonByteLength <= MAX_TELEMETRY_TEXT_BYTES) {
     return {
       text: value,
@@ -131,8 +133,7 @@ function persistTelemetryQueue(
           .map((item) => item.event),
       ),
     );
-  } catch {
-  }
+  } catch {}
 }
 
 export function useTelemetryQueue(

@@ -11,7 +11,12 @@ from app.tasks.dice_chess.probability import PIECE_CODES
 
 
 def _piece_count(board: list[list[str | None]]) -> int:
-    return sum(cell is not None for row in board for cell in row)
+    count = 0
+    for row in board:
+        for cell in row:
+            if cell is not None:
+                count += 1
+    return count
 
 
 def _piece_types_in_region(board: list[list[str | None]], region: str) -> set[str]:
@@ -50,11 +55,9 @@ def test_generator_is_deterministic_board_grounded_and_exact(difficulty: int) ->
 
         assert len(public['board']) == 8
         assert all(len(row) == 8 for row in public['board'])
-        assert all(
-            cell is None or (len(cell) == 2 and cell[0] in {'w', 'b'} and cell[1] in PIECE_CODES)
-            for row in public['board']
-            for cell in row
-        )
+        for row in public['board']:
+            for cell in row:
+                assert cell is None or (len(cell) == 2 and cell[0] in {'w', 'b'} and (cell[1] in PIECE_CODES))
         assert public['sample_space_size'] == 6
         assert len(public['die']['faces']) == 6
         assert set(public['die']['faces']) <= set(PIECE_CODES)

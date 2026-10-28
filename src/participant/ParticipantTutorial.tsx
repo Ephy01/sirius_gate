@@ -87,17 +87,164 @@ function graph(
 
 function tutorialTask(): TutorialTask {
   const configurations = [
-    graph("E01", [[2, 2], [8, 2], [5, 8]], [[1, 2], [2, 3], [3, 1]]),
-    graph("E02", [[2, 2], [7, 2], [4, 7], [8, 8]], [[1, 2], [2, 3], [3, 1], [2, 4]]),
-    graph("E03", [[2, 2], [5, 5], [8, 8]], [[1, 2], [2, 3]]),
-    graph("E04", [[2, 2], [8, 2], [8, 8], [2, 8]], [[1, 2], [2, 3], [3, 4], [4, 1]]),
-    graph("P01", [[2, 3], [8, 3], [5, 8]], [[1, 2], [2, 3], [3, 1]]),
-    graph("P02", [[5, 5], [2, 2], [8, 2], [5, 9]], [[1, 2], [1, 3], [1, 4]]),
-    graph("P03", [[2, 2], [7, 2], [4, 7], [9, 8]], [[1, 2], [2, 3], [3, 1]]),
-    graph("P04", [[5, 9], [9, 6], [7, 1], [3, 1], [1, 6]], [[1, 2], [2, 3], [3, 4], [4, 5], [5, 1]]),
-    graph("T01", [[2, 2], [8, 2], [5, 8], [5, 5]], [[1, 2], [2, 3], [3, 1], [3, 4]]),
-    graph("T02", [[2, 2], [4, 7], [7, 7], [9, 2]], [[1, 2], [2, 3], [3, 4]]),
-    graph("T03", [[2, 2], [8, 2], [8, 8], [2, 8]], [[1, 2], [2, 3], [3, 4], [4, 1], [1, 3]]),
+    graph(
+      "E01",
+      [
+        [2, 2],
+        [8, 2],
+        [5, 8],
+      ],
+      [
+        [1, 2],
+        [2, 3],
+        [3, 1],
+      ],
+    ),
+    graph(
+      "E02",
+      [
+        [2, 2],
+        [7, 2],
+        [4, 7],
+        [8, 8],
+      ],
+      [
+        [1, 2],
+        [2, 3],
+        [3, 1],
+        [2, 4],
+      ],
+    ),
+    graph(
+      "E03",
+      [
+        [2, 2],
+        [5, 5],
+        [8, 8],
+      ],
+      [
+        [1, 2],
+        [2, 3],
+      ],
+    ),
+    graph(
+      "E04",
+      [
+        [2, 2],
+        [8, 2],
+        [8, 8],
+        [2, 8],
+      ],
+      [
+        [1, 2],
+        [2, 3],
+        [3, 4],
+        [4, 1],
+      ],
+    ),
+    graph(
+      "P01",
+      [
+        [2, 3],
+        [8, 3],
+        [5, 8],
+      ],
+      [
+        [1, 2],
+        [2, 3],
+        [3, 1],
+      ],
+    ),
+    graph(
+      "P02",
+      [
+        [5, 5],
+        [2, 2],
+        [8, 2],
+        [5, 9],
+      ],
+      [
+        [1, 2],
+        [1, 3],
+        [1, 4],
+      ],
+    ),
+    graph(
+      "P03",
+      [
+        [2, 2],
+        [7, 2],
+        [4, 7],
+        [9, 8],
+      ],
+      [
+        [1, 2],
+        [2, 3],
+        [3, 1],
+      ],
+    ),
+    graph(
+      "P04",
+      [
+        [5, 9],
+        [9, 6],
+        [7, 1],
+        [3, 1],
+        [1, 6],
+      ],
+      [
+        [1, 2],
+        [2, 3],
+        [3, 4],
+        [4, 5],
+        [5, 1],
+      ],
+    ),
+    graph(
+      "T01",
+      [
+        [2, 2],
+        [8, 2],
+        [5, 8],
+        [5, 5],
+      ],
+      [
+        [1, 2],
+        [2, 3],
+        [3, 1],
+        [3, 4],
+      ],
+    ),
+    graph(
+      "T02",
+      [
+        [2, 2],
+        [4, 7],
+        [7, 7],
+        [9, 2],
+      ],
+      [
+        [1, 2],
+        [2, 3],
+        [3, 4],
+      ],
+    ),
+    graph(
+      "T03",
+      [
+        [2, 2],
+        [8, 2],
+        [8, 8],
+        [2, 8],
+      ],
+      [
+        [1, 2],
+        [2, 3],
+        [3, 4],
+        [4, 1],
+        [1, 3],
+      ],
+    ),
   ];
   return {
     id: "tutorial-graph-zendo",
@@ -159,17 +306,21 @@ function GuidedTourOverlay({
         setRect(null);
         return;
       }
-      const rectangles = elements.map((element) => element.getBoundingClientRect());
+      const rectangles = elements.map((element) =>
+        element.getBoundingClientRect(),
+      );
       const left = Math.min(...rectangles.map((item) => item.left));
       const top = Math.min(...rectangles.map((item) => item.top));
       const right = Math.max(...rectangles.map((item) => item.right));
       const bottom = Math.max(...rectangles.map((item) => item.bottom));
-      setRect(DOMRect.fromRect({
-        x: left,
-        y: top,
-        width: right - left,
-        height: bottom - top,
-      }));
+      setRect(
+        DOMRect.fromRect({
+          x: left,
+          y: top,
+          width: right - left,
+          height: bottom - top,
+        }),
+      );
     };
     const elements = Array.from(
       document.querySelectorAll<HTMLElement>(current.selector),
@@ -198,23 +349,51 @@ function GuidedTourOverlay({
   const tooltipWidth = Math.min(340, window.innerWidth - 28);
   const canPlaceRight = target.right + tooltipWidth + 18 < window.innerWidth;
   const canPlaceLeft = target.left - tooltipWidth - 18 > 0;
-  const tooltipLeft = canPlaceRight
-    ? target.right + 14
-    : canPlaceLeft
-      ? target.left - tooltipWidth - 14
-      : Math.max(14, Math.min(target.left, window.innerWidth - tooltipWidth - 14));
-  const tooltipTop = canPlaceRight || canPlaceLeft
-    ? Math.max(14, Math.min(target.top, window.innerHeight - 270))
-    : target.bottom + 250 < window.innerHeight
-      ? target.bottom + 14
-      : Math.max(14, target.top - 230);
+  let tooltipLeft = Math.max(
+    14,
+    Math.min(target.left, window.innerWidth - tooltipWidth - 14),
+  );
+  if (canPlaceRight) {
+    tooltipLeft = target.right + 14;
+  } else if (canPlaceLeft) {
+    tooltipLeft = target.left - tooltipWidth - 14;
+  }
+
+  let tooltipTop = Math.max(14, target.top - 230);
+  if (canPlaceRight || canPlaceLeft) {
+    tooltipTop = Math.max(14, Math.min(target.top, window.innerHeight - 270));
+  } else if (target.bottom + 250 < window.innerHeight) {
+    tooltipTop = target.bottom + 14;
+  }
 
   return (
     <div aria-live="polite">
-      <div className="guided-tour__shade" style={{ inset: `0 0 auto 0`, height: target.top }} />
-      <div className="guided-tour__shade" style={{ top: target.top, left: 0, width: target.left, height: target.bottom - target.top }} />
-      <div className="guided-tour__shade" style={{ top: target.top, left: target.right, right: 0, height: target.bottom - target.top }} />
-      <div className="guided-tour__shade" style={{ top: target.bottom, right: 0, bottom: 0, left: 0 }} />
+      <div
+        className="guided-tour__shade"
+        style={{ inset: `0 0 auto 0`, height: target.top }}
+      />
+      <div
+        className="guided-tour__shade"
+        style={{
+          top: target.top,
+          left: 0,
+          width: target.left,
+          height: target.bottom - target.top,
+        }}
+      />
+      <div
+        className="guided-tour__shade"
+        style={{
+          top: target.top,
+          left: target.right,
+          right: 0,
+          height: target.bottom - target.top,
+        }}
+      />
+      <div
+        className="guided-tour__shade"
+        style={{ top: target.bottom, right: 0, bottom: 0, left: 0 }}
+      />
       <div
         className="guided-tour__focus"
         style={{
@@ -232,14 +411,20 @@ function GuidedTourOverlay({
       >
         <div className="guided-tour__progress">
           Шаг {step + 1} из {STEPS.length}
-          <button type="button" onClick={onClose} aria-label="Закрыть инструктаж">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Закрыть инструктаж"
+          >
             ×
           </button>
         </div>
         <h2>{current.title}</h2>
         <p>{current.text}</p>
         {current.action && (
-          <p className="guided-tour__action">Выполните действие в подсвеченной области.</p>
+          <p className="guided-tour__action">
+            Выполните действие в подсвеченной области.
+          </p>
         )}
         <div className="guided-tour__buttons">
           <button type="button" onClick={onBack} disabled={step === 0}>
@@ -311,7 +496,10 @@ export function ParticipantTutorial({ onClose }: { onClose: () => void }) {
           ...current.publicState.content,
           probe_observations: [
             ...observations,
-            { card_id: normalized, classification: CLASSIFICATIONS[normalized] },
+            {
+              card_id: normalized,
+              classification: CLASSIFICATIONS[normalized],
+            },
           ],
           probes_remaining: remaining - 1,
         },
@@ -353,7 +541,11 @@ export function ParticipantTutorial({ onClose }: { onClose: () => void }) {
       .toLocaleLowerCase("ru-RU")
       .split(/[\s,;]+/u)
       .filter(Boolean)
-      .map((item) => (item === "1" ? "да" : item === "0" ? "нет" : item));
+      .map((item) => {
+        if (item === "1") return "да";
+        if (item === "0") return "нет";
+        return item;
+      });
     const correct =
       normalized.length === CORRECT_ANSWER.length &&
       normalized.every((item, index) => item === CORRECT_ANSWER[index]);

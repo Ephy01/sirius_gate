@@ -18,6 +18,29 @@ export function TaskSandbox({
   const sandbox = useTaskSandbox(useMemo(() => serverSandbox(token), [token]));
   const { catalog, catalogError, reloadCatalog, run } = sandbox;
 
+  function renderControls() {
+    if (catalogError)
+      return (
+        <div className="sandbox-state" role="alert">
+          <p>{catalogError}</p>
+          <button
+            className="sandbox-button"
+            type="button"
+            onClick={reloadCatalog}
+          >
+            Повторить
+          </button>
+        </div>
+      );
+    if (!catalog)
+      return (
+        <p className="sandbox-state" role="status">
+          Загружаем семейства задач…
+        </p>
+      );
+    return <SandboxControls sandbox={sandbox} />;
+  }
+
   return (
     <div className="sandbox-page">
       <div className="sandbox-screen">
@@ -31,24 +54,7 @@ export function TaskSandbox({
               Закрыть
             </button>
           </div>
-          {catalogError ? (
-            <div className="sandbox-state" role="alert">
-              <p>{catalogError}</p>
-              <button
-                className="sandbox-button"
-                type="button"
-                onClick={reloadCatalog}
-              >
-                Повторить
-              </button>
-            </div>
-          ) : !catalog ? (
-            <p className="sandbox-state" role="status">
-              Загружаем семейства задач…
-            </p>
-          ) : (
-            <SandboxControls sandbox={sandbox} />
-          )}
+          {renderControls()}
           <SandboxReport sandbox={sandbox} />
         </header>
         <SandboxStage

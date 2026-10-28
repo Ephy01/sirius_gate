@@ -3,8 +3,8 @@ import { reportClosedTask, type CommandRun } from "./run";
 
 const DEFAULT_HELP = (
   <>
-    <code>/answer &lt;текст&gt;</code> — зафиксировать ответ
-    и открыть следующую задачу
+    <code>/answer &lt;текст&gt;</code> — зафиксировать ответ и открыть следующую
+    задачу
     <br />
     <code>/skip</code> — пропустить и открыть следующую задачу
     <br />
@@ -30,8 +30,7 @@ export function getAnswer(run: CommandRun) {
     run.appendEntry(
       "system",
       <>
-        Неизвестная команда. Возможно, вы имели в виду{" "}
-        <code>/get answer</code>.
+        Неизвестная команда. Возможно, вы имели в виду <code>/get answer</code>.
       </>,
     );
     return;
@@ -53,8 +52,7 @@ async function revealAnswer(
     run.appendEntry(
       "system",
       <>
-        Эталонный ответ (режим отладки):{" "}
-        <code>{revealed.answer}</code>
+        Эталонный ответ (режим отладки): <code>{revealed.answer}</code>
         {revealed.commands.length > 0 && (
           <>
             <br />

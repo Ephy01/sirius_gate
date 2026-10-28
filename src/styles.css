@@ -16,7 +16,8 @@
   --success: #35a779;
   --error: #b34d68;
   --shadow: 0 22px 70px rgba(72, 48, 77, 0.1);
-  --sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sans:
+    "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: "Roboto Mono", "SFMono-Regular", Consolas, monospace;
   font-family: var(--sans);
   color: var(--ink);
@@ -41,7 +42,11 @@ body {
   margin: 0;
   background:
     radial-gradient(circle at 8% 2%, rgba(75, 190, 207, 0.11), transparent 28%),
-    radial-gradient(circle at 96% 88%, rgba(199, 146, 223, 0.1), transparent 32%),
+    radial-gradient(
+      circle at 96% 88%,
+      rgba(199, 146, 223, 0.1),
+      transparent 32%
+    ),
     var(--page);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;

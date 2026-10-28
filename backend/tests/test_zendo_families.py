@@ -17,6 +17,7 @@ import time
 
 import pytest
 from fastapi.testclient import TestClient
+from helpers import nested_keys
 
 from app.config import Settings
 from app.main import create_app
@@ -43,16 +44,6 @@ FAMILY_CASES = [
 ]
 
 
-def _nested_keys(value: object) -> set[str]:
-    if isinstance(value, dict):
-        return set(value) | {
-            nested_key for nested_value in value.values() for nested_key in _nested_keys(nested_value)
-        }
-    if isinstance(value, list):
-        return {nested_key for item in value for nested_key in _nested_keys(item)}
-    return set()
-
-
 def auth(token: str) -> dict[str, str]:
     return {'Authorization': f'Bearer {token}'}
 
@@ -75,7 +66,7 @@ def test_zendo_family_is_deterministic_and_does_not_leak(family, universe, gener
             assert public['family'] == family
             assert private['family'] == family
             assert private['difficulty'] == difficulty
-            assert _nested_keys(public).isdisjoint(FORBIDDEN_PUBLIC_KEYS)
+            assert nested_keys(public).isdisjoint(FORBIDDEN_PUBLIC_KEYS)
             content = public['content']
             assert len(content['examples']) == 4
             assert sum(item['classification'] == 'positive' for item in content['examples']) == 2
@@ -173,11 +164,9 @@ def test_zendo_api_probe_logs_gain_bits(tmp_path, family, expected_kind, expecte
         if family == 'token_zendo':
             cards = task['public_state']['cards']
             assert probe_id in cards
-            assert all(
-                token['color'] in {'R', 'G', 'B'} and 1 <= token['num'] <= 9
-                for card_tokens in cards.values()
-                for token in card_tokens
-            )
+            for card_tokens in cards.values():
+                for token in card_tokens:
+                    assert token['color'] in {'R', 'G', 'B'} and 1 <= token['num'] <= 9
         else:
             scene = task['public_state']['scene']
             assert scene['edges'] == []

@@ -2,7 +2,7 @@
 
 from dataclasses import replace
 
-from task_contest import events, family, open_contest
+from helpers import events, family, open_contest
 
 from app.tasks import FAMILIES
 

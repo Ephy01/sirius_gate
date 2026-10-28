@@ -56,7 +56,12 @@ export function AppHeader({
       <div className="app-header__right">
         {meta}
         <span className="role-pill">{role}</span>
-        <button className="icon-action" type="button" onClick={onLogout} aria-label="Выйти">
+        <button
+          className="icon-action"
+          type="button"
+          onClick={onLogout}
+          aria-label="Выйти"
+        >
           <ExitIcon />
         </button>
       </div>

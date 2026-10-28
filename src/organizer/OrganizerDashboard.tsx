@@ -25,8 +25,9 @@ export function OrganizerDashboard({
 }) {
   const [builderOpen, setBuilderOpen] = useState(false);
   const [sandboxOpen, setSandboxOpen] = useState(false);
-  const [managedContest, setManagedContest] =
-    useState<ContestSummary | null>(null);
+  const [managedContest, setManagedContest] = useState<ContestSummary | null>(
+    null,
+  );
   const [contests, setContests] = useState<ContestSummary[]>([]);
   const [notice, setNotice] = useState("");
   const [contestPendingDeletion, setContestPendingDeletion] =
@@ -250,7 +251,10 @@ export function OrganizerDashboard({
       <div className="dashboard-layout">
         <aside className="dashboard-sidebar">
           <nav aria-label="Разделы панели организатора">
-            <button className="side-nav-item side-nav-item--active" type="button">
+            <button
+              className="side-nav-item side-nav-item--active"
+              type="button"
+            >
               <span className="side-nav-icon">◫</span>
               Контесты
               <small>{contests.length}</small>
@@ -281,7 +285,6 @@ export function OrganizerDashboard({
               Хронология
             </button>
           </nav>
-
         </aside>
 
         <main className="dashboard-main">

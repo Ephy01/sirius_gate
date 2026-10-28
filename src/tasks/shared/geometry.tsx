@@ -53,14 +53,16 @@ export function parseGeometryScene(value: unknown): GeometryScene | null {
     const x = readNumber(item, "x");
     const y = readNumber(item, "y");
     if (!id || x === undefined || y === undefined) return [];
-    return [{
-      id,
-      group: readString(item, "group") ?? "main",
-      x,
-      y,
-      label: readString(item, "label"),
-      color: readString(item, "color"),
-    }];
+    return [
+      {
+        id,
+        group: readString(item, "group") ?? "main",
+        x,
+        y,
+        label: readString(item, "label"),
+        color: readString(item, "color"),
+      },
+    ];
   });
   const pointIds = new Set(points.map((point) => point.id));
   const edges = value.edges.flatMap((item): GeometryEdge[] => {
@@ -70,13 +72,15 @@ export function parseGeometryScene(value: unknown): GeometryScene | null {
     if (!source || !target || !pointIds.has(source) || !pointIds.has(target)) {
       return [];
     }
-    return [{
-      id: readString(item, "id") ?? `${source}-${target}`,
-      group: readString(item, "group") ?? "main",
-      source,
-      target,
-      color: readString(item, "color"),
-    }];
+    return [
+      {
+        id: readString(item, "id") ?? `${source}-${target}`,
+        group: readString(item, "group") ?? "main",
+        source,
+        target,
+        color: readString(item, "color"),
+      },
+    ];
   });
 
   return {
@@ -103,6 +107,12 @@ function geometryColor(value?: string): string {
   return GEOMETRY_COLORS[value] ?? value;
 }
 
+function pointLabelColor(color: string | undefined, showGrid: boolean): string {
+  if (showGrid) return "#48304d";
+  if (color === "cyan") return "#004278";
+  return "#ffffff";
+}
+
 export function GeometryAtlasScene({
   scene,
   content,
@@ -127,14 +137,12 @@ export function GeometryAtlasScene({
   );
   const width = Math.max(1, scene.bounds.maxX - scene.bounds.minX);
   const height = Math.max(1, scene.bounds.maxY - scene.bounds.minY);
-  const flipY = (value: number) => scene.bounds.maxY + scene.bounds.minY - value;
+  const flipY = (value: number) =>
+    scene.bounds.maxY + scene.bounds.minY - value;
   const viewPadding = Math.max(width, height) * 0.09;
   const radius = showGrid
     ? 0.16
-    : Math.max(
-        0.48,
-        Math.min(0.72, Math.min(width, height) * 0.075),
-      );
+    : Math.max(0.48, Math.min(0.72, Math.min(width, height) * 0.075));
   const verticalGridLines = Array.from(
     {
       length: Math.max(
@@ -154,7 +162,9 @@ export function GeometryAtlasScene({
     (_, index) => Math.ceil(scene.bounds.minY) + index,
   );
   const isTransformPair =
-    groups.length === 2 && groups.includes("source") && groups.includes("image");
+    groups.length === 2 &&
+    groups.includes("source") &&
+    groups.includes("image");
   return (
     <figure
       className={`geometry-atlas${
@@ -240,17 +250,15 @@ export function GeometryAtlasScene({
                     />
                     {point.label && (
                       <text
-                        className={showGrid ? "geometry-card__point-label" : undefined}
+                        className={
+                          showGrid ? "geometry-card__point-label" : undefined
+                        }
                         x={showGrid ? point.x + 0.28 : point.x}
                         y={showGrid ? flipY(point.y) - 0.28 : flipY(point.y)}
                         dominantBaseline="central"
                         textAnchor={showGrid ? "start" : "middle"}
                         style={{
-                          fill: showGrid
-                            ? "#48304d"
-                            : point.color === "cyan"
-                              ? "#004278"
-                              : "#ffffff",
+                          fill: pointLabelColor(point.color, showGrid),
                           fontSize: showGrid
                             ? "0.52px"
                             : `${Math.max(radius * 1.05, 0.46)}px`,

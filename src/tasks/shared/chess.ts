@@ -1,7 +1,9 @@
 import { isRecord, readNumber } from "../../api/parsing";
 
 export type ChessPieceSymbol = "K" | "Q" | "R" | "B" | "N" | "P";
-export type ChessBoardPieceSymbol = `w${ChessPieceSymbol}` | `b${ChessPieceSymbol}`;
+export type ChessBoardPieceSymbol =
+  | `w${ChessPieceSymbol}`
+  | `b${ChessPieceSymbol}`;
 
 export type BoardPoint = {
   row: number;

@@ -383,7 +383,10 @@
 .codes-table__head,
 .codes-row {
   display: grid;
-  grid-template-columns: minmax(100px, 0.55fr) minmax(180px, 1.2fr) minmax(150px, 0.8fr);
+  grid-template-columns: minmax(100px, 0.55fr) minmax(180px, 1.2fr) minmax(
+      150px,
+      0.8fr
+    );
   gap: 18px;
   align-items: center;
   padding: 14px 18px;

@@ -16,10 +16,7 @@ import {
 } from "./shared/machine";
 import "./machinePanel.css";
 
-export type MachineSubKind =
-  | "lamps_gf2"
-  | "numeric_machine"
-  | "perm_puzzle";
+export type MachineSubKind = "lamps_gf2" | "numeric_machine" | "perm_puzzle";
 
 export type MachinePanelPublicState = {
   kind: "machine_panel";
@@ -81,7 +78,10 @@ function parseMachinePanelState(
   const target = subKind ? parseMachineState(state.target, subKind) : null;
   const current = subKind ? parseMachineState(state.current, subKind) : null;
   if (!subKind || !operations || !start || !target || !current) {
-    throw invalidResponse("Сервер вернул некорректное состояние машины.", state);
+    throw invalidResponse(
+      "Сервер вернул некорректное состояние машины.",
+      state,
+    );
   }
 
   return {

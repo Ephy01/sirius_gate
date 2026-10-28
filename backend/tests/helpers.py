@@ -1,4 +1,4 @@
-"""An isolated contest for tests that follow a participant."""
+"""Общие операции тестов: контест, события и проверка структуры данных."""
 
 from __future__ import annotations
 
@@ -55,3 +55,17 @@ def events(application, attempt_id: str, event_type: str) -> list[dict]:
             .order_by(AttemptEvent.sequence)
         ).all()
         return [event.payload for event in found]
+
+
+def nested_keys(value: object) -> set[str]:
+    keys: set[str] = set()
+    if isinstance(value, dict):
+        keys.update(value)
+        children = value.values()
+    elif isinstance(value, list):
+        children = value
+    else:
+        return keys
+    for child in children:
+        keys.update(nested_keys(child))
+    return keys

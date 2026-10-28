@@ -4,6 +4,7 @@ from fractions import Fraction
 from math import gcd
 
 import chess
+from helpers import nested_keys
 
 from app.tasks.dice_chess.position import CHESS_PIECE_CODES, PIECE_CODES, generate_dice_chess_position_task
 
@@ -55,16 +56,6 @@ def _independent_eligible_piece_types(board: chess.Board, event_type: str) -> se
     return eligible
 
 
-def _nested_keys(value: object) -> set[str]:
-    if isinstance(value, dict):
-        return set(value) | {
-            nested_key for nested_value in value.values() for nested_key in _nested_keys(nested_value)
-        }
-    if isinstance(value, list):
-        return {nested_key for item in value for nested_key in _nested_keys(item)}
-    return set()
-
-
 def test_position_generator_is_deterministic_legal_exact_and_nontrivial():
     observed_event_types: set[str] = set()
     observed_sides: set[str] = set()
@@ -84,11 +75,11 @@ def test_position_generator_is_deterministic_legal_exact_and_nontrivial():
             assert set(public['die']['faces']) <= set(PIECE_CODES)
             assert len(public['board']) == 8
             assert all(len(row) == 8 for row in public['board'])
-            assert all(
-                cell is None or (len(cell) == 2 and cell[0] in {'w', 'b'} and cell[1] in PIECE_CODES)
-                for row in public['board']
-                for cell in row
-            )
+            for row in public['board']:
+                for cell in row:
+                    assert cell is None or (
+                        len(cell) == 2 and cell[0] in {'w', 'b'} and (cell[1] in PIECE_CODES)
+                    )
 
             board = _rebuild_public_board(public)
             assert board.is_valid()
@@ -111,7 +102,7 @@ def test_position_generator_is_deterministic_legal_exact_and_nontrivial():
             assert probability == Fraction(independently_favorable, 6)
             assert 0 < probability < 1
 
-            assert _nested_keys(public).isdisjoint(
+            assert nested_keys(public).isdisjoint(
                 {
                     'probability',
                     'favorable_faces',

@@ -26,7 +26,10 @@ function parsePointZendoState(
   const scene = parseGeometryScene(state.scene);
   const variant = readString(state, "variant");
   if (!scene || !variant) {
-    throw invalidResponse("Сервер вернул некорректную сцену point_zendo.", state);
+    throw invalidResponse(
+      "Сервер вернул некорректную сцену point_zendo.",
+      state,
+    );
   }
 
   return {

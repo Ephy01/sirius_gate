@@ -4,7 +4,12 @@ import "./machine.css";
 
 export const MACHINE_RESPONSE_HINT = "/op op1 · /undo · done / impossible";
 
-const MACHINE_COMMANDS: readonly TaskCommand[] = ["op", "undo", "reset", "done"];
+const MACHINE_COMMANDS: readonly TaskCommand[] = [
+  "op",
+  "undo",
+  "reset",
+  "done",
+];
 
 const MACHINE_HELP = (
   <>
@@ -30,15 +35,15 @@ const MACHINE_OPENING_GUIDE = (
 
 const MACHINE_ANSWER_GUIDE = (
   <>
-    Ответ отправьте в чате: <code>done</code> — когда решение
-    найдено, <code>impossible</code> — если цель недостижима.
+    Ответ отправьте в чате: <code>done</code> — когда решение найдено,{" "}
+    <code>impossible</code> — если цель недостижима.
   </>
 );
 
 const MACHINE_COMMAND_GUIDE = (
   <>
-    <code>/op &lt;id&gt;</code> — применить операцию ·{" "}
-    <code>/undo</code> — отменить последний шаг.
+    <code>/op &lt;id&gt;</code> — применить операцию · <code>/undo</code> —
+    отменить последний шаг.
   </>
 );
 
@@ -80,18 +85,22 @@ export type MachineOperation = {
   spec: Record<string, unknown>;
 };
 
-export function parseMachineOperations(value: unknown): MachineOperation[] | null {
+export function parseMachineOperations(
+  value: unknown,
+): MachineOperation[] | null {
   if (!Array.isArray(value) || value.length === 0) return null;
   const operations = value.flatMap((item): MachineOperation[] => {
     if (!isRecord(item)) return [];
     const id = readString(item, "id");
     const label = readString(item, "label");
     if (!id || !label) return [];
-    return [{
-      id,
-      label,
-      spec: isRecord(item.spec) ? item.spec : {},
-    }];
+    return [
+      {
+        id,
+        label,
+        spec: isRecord(item.spec) ? item.spec : {},
+      },
+    ];
   });
   return operations.length === value.length ? operations : null;
 }
@@ -105,12 +114,9 @@ export function MachineStateDisplay({
   state: MachineState;
   current?: boolean;
 }) {
-  return (
-    <section
-      className={`machine-state${current ? " machine-state--current" : ""}`}
-    >
-      <span>{label}</span>
-      {"lamps" in state ? (
+  function renderState() {
+    if ("lamps" in state)
+      return (
         <ol className="machine-lamps" aria-label={`${label}: состояние ламп`}>
           {state.lamps.map((lamp, index) => (
             <li
@@ -123,15 +129,24 @@ export function MachineStateDisplay({
             </li>
           ))}
         </ol>
-      ) : "cards" in state ? (
+      );
+    if ("cards" in state)
+      return (
         <ol className="machine-cards" aria-label={`${label}: порядок карточек`}>
           {state.cards.map((card, index) => (
             <li key={`${card}-${index}`}>{card}</li>
           ))}
         </ol>
-      ) : (
-        <strong className="machine-number">{state.value}</strong>
-      )}
+      );
+    return <strong className="machine-number">{state.value}</strong>;
+  }
+
+  return (
+    <section
+      className={`machine-state${current ? " machine-state--current" : ""}`}
+    >
+      <span>{label}</span>
+      {renderState()}
     </section>
   );
 }

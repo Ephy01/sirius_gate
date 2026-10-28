@@ -35,9 +35,11 @@ def _cycle_permutation(n: int, cycle: Permutation) -> Permutation:
 
 def _permutation_parity(values: Iterable[int]) -> int:
     items = list(values)
-    inversions = sum(
-        items[left] > items[right] for left in range(len(items)) for right in range(left + 1, len(items))
-    )
+    inversions = 0
+    for left in range(len(items)):
+        for right in range(left + 1, len(items)):
+            if items[left] > items[right]:
+                inversions += 1
     return inversions % 2
 
 
@@ -67,9 +69,11 @@ def _bfs_permutations(
 def _all_permutations(n: int) -> list[Permutation]:
     result: list[Permutation] = [()]
     for value in range(n):
-        result = [
-            (*prefix[:index], value, *prefix[index:]) for prefix in result for index in range(len(prefix) + 1)
-        ]
+        expanded = []
+        for prefix in result:
+            for index in range(len(prefix) + 1):
+                expanded.append((*prefix[:index], value, *prefix[index:]))
+        result = expanded
     return result
 
 

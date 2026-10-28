@@ -58,10 +58,10 @@ class _PlacementSearch:
         self.target_count = len(targets)
         self.full_mask = (1 << len(targets)) - 1
         self.piece_index = {str(piece['id']): index for index, piece in enumerate(piece_types)}
-        self.by_target = [
-            [option for option in options if int(option['mask']) & (1 << index)]
-            for index in range(len(targets))
-        ]
+        self.by_target = []
+        for index in range(len(targets)):
+            covering_options = [option for option in options if int(option['mask']) & (1 << index)]
+            self.by_target.append(covering_options)
         self.best_cost = placement_cost(incumbent, piece_types)
         self.best_solution = deepcopy(incumbent)
         self.memo: dict[tuple[int, tuple[int, ...], int], int] = {}

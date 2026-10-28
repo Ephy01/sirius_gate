@@ -1,22 +1,19 @@
 import type { ContestBuilderState } from "./useContestBuilder";
 
 export function CodesStep({ builder }: { builder: ContestBuilderState }) {
-  const {
-    contest,
-    codes,
-    busy,
-    error,
-    publishContest,
-    downloadCodes,
-  } = builder;
+  const { contest, codes, busy, error, publishContest, downloadCodes } =
+    builder;
+  let publishLabel = "Опубликовать контест";
+  if (contest?.status === "published") publishLabel = "Контест опубликован";
+  else if (busy) publishLabel = "Публикуем…";
 
   return (
     <section className="builder-card" aria-labelledby="codesTitle">
       <span className="builder-section-label">04 · коды</span>
       <h2 id="codesTitle">Коды созданы</h2>
       <p className="builder-intro">
-        Скачайте таблицу сейчас. В открытом виде коды возвращаются только
-        при выпуске.
+        Скачайте таблицу с кодами для участников. При необходимости коды можно
+        восстановить в панели доступа к контесту.
       </p>
       <div className="codes-table">
         <div className="codes-table__head">
@@ -49,11 +46,7 @@ export function CodesStep({ builder }: { builder: ContestBuilderState }) {
           disabled={busy || contest?.status === "published"}
           onClick={publishContest}
         >
-          {contest?.status === "published"
-            ? "Контест опубликован"
-            : busy
-              ? "Публикуем…"
-              : "Опубликовать контест"}
+          {publishLabel}
         </button>
       </footer>
     </section>

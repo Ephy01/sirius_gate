@@ -34,8 +34,7 @@ export function useContestBuilder({
   const [debugRevealAnswers, setDebugRevealAnswers] = useState(false);
   const [aiEnabled, setAiEnabled] = useState(false);
   const [aiMode, setAiMode] = useState<"socratic" | "open">("socratic");
-  const [aiTurnsPerAttempt, setAiTurnsPerAttempt] =
-    useState<NumericDraft>(15);
+  const [aiTurnsPerAttempt, setAiTurnsPerAttempt] = useState<NumericDraft>(15);
   const [aiTurnsPerTask, setAiTurnsPerTask] = useState<NumericDraft>(5);
   const [catalog, setCatalog] = useState<TaskFamilyCatalog | null>(null);
   const [catalogError, setCatalogError] = useState("");
@@ -143,9 +142,7 @@ export function useContestBuilder({
       return;
     }
     if (
-      activeFamilies.some(
-        (family) => !isIntegerInRange(family.weight, 1, 100),
-      )
+      activeFamilies.some((family) => !isIntegerInRange(family.weight, 1, 100))
     ) {
       setError(
         "Вес каждого выбранного семейства должен быть целым числом от 1 до 100.",
@@ -173,9 +170,7 @@ export function useContestBuilder({
           family.initialDifficulty > family.maxDifficulty,
       )
     ) {
-      setError(
-        "Начальная сложность не может быть выше максимальной.",
-      );
+      setError("Начальная сложность не может быть выше максимальной.");
       return;
     }
     if (
@@ -240,7 +235,9 @@ export function useContestBuilder({
       setStep(3);
     } catch (caught) {
       setError(
-        caught instanceof Error ? caught.message : "Не удалось создать контест.",
+        caught instanceof Error
+          ? caught.message
+          : "Не удалось создать контест.",
       );
     } finally {
       setBusy(false);
@@ -313,9 +310,7 @@ export function useContestBuilder({
     ];
     const csv = rows
       .map((row) =>
-        row
-          .map((cell) => `"${String(cell).replaceAll('"', '""')}"`)
-          .join(";"),
+        row.map((cell) => `"${String(cell).replaceAll('"', '""')}"`).join(";"),
       )
       .join("\n");
     saveDownloadedFile({

@@ -47,9 +47,9 @@ def test_graph_context_contains_all_visible_vertices():
     task = _task('geo_zendo')
     context = build_task_context(task, [])
     scene_points = task.public_state['scene']['points']
-    context_vertices = [
-        vertex for card in context.payload['visibleState']['cards'] for vertex in card['vertices']
-    ]
+    context_vertices = []
+    for card in context.payload['visibleState']['cards']:
+        context_vertices.extend(card['vertices'])
     assert len(context_vertices) == len(scene_points)
     assert {vertex['label'] for vertex in context_vertices} == {point['label'] for point in scene_points}
 
@@ -58,7 +58,9 @@ def test_graph_context_contains_all_visible_edges():
     task = _task('geo_zendo')
     context = build_task_context(task, [])
     scene_edges = task.public_state['scene']['edges']
-    context_edges = [edge for card in context.payload['visibleState']['cards'] for edge in card['edges']]
+    context_edges = []
+    for card in context.payload['visibleState']['cards']:
+        context_edges.extend(card['edges'])
     assert len(context_edges) == len(scene_edges)
 
 

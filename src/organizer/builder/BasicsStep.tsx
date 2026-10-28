@@ -63,13 +63,11 @@ export function BasicsStep({ builder }: { builder: ContestBuilderState }) {
           <input
             type="checkbox"
             checked={debugRevealAnswers}
-            onChange={(event) =>
-              setDebugRevealAnswers(event.target.checked)
-            }
+            onChange={(event) => setDebugRevealAnswers(event.target.checked)}
           />
           <span>
-            Режим отладки: разрешить участникам команду{" "}
-            <code>/get answer</code> (эталонный ответ задачи)
+            Режим отладки: разрешить участникам команду <code>/get answer</code>{" "}
+            (эталонный ответ задачи)
           </span>
         </label>
         <label className="builder-debug-toggle">
@@ -78,9 +76,7 @@ export function BasicsStep({ builder }: { builder: ContestBuilderState }) {
             checked={aiEnabled}
             onChange={(event) => setAiEnabled(event.target.checked)}
           />
-          <span>
-            ИИ-ассистент: обычные сообщения в чате отвечает Alice AI
-          </span>
+          <span>ИИ-ассистент: обычные сообщения в чате отвечает Alice AI</span>
         </label>
         {aiEnabled && (
           <div className="builder-ai-settings">
@@ -89,11 +85,7 @@ export function BasicsStep({ builder }: { builder: ContestBuilderState }) {
               <select
                 value={aiMode}
                 onChange={(event) =>
-                  setAiMode(
-                    event.target.value === "open"
-                      ? "open"
-                      : "socratic",
-                  )
+                  setAiMode(event.target.value === "open" ? "open" : "socratic")
                 }
               >
                 <option value="socratic">Наводящие вопросы</option>

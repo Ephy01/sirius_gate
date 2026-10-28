@@ -144,9 +144,10 @@ def _indent_block(text: str) -> list[str]:
 def _ai_transcript_lines(attempt: Attempt, tasks: list[TaskInstance]) -> list[str]:
     """Full dialogue transcript plus usage totals (ТЗ Alice AI §19)."""
 
-    turns: list[tuple[TaskInstance, AiTurn]] = [
-        (task, turn) for task in tasks for turn in sorted(task.ai_turns, key=lambda item: item.sequence)
-    ]
+    turns: list[tuple[TaskInstance, AiTurn]] = []
+    for task in tasks:
+        for turn in sorted(task.ai_turns, key=lambda item: item.sequence):
+            turns.append((task, turn))
     turns.sort(key=lambda pair: (pair[1].created_at, pair[1].sequence))
     lines = ['--- AI TRANSCRIPT ---']
     if not turns:

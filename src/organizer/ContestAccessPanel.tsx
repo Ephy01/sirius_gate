@@ -8,11 +8,7 @@ import {
 } from "../api";
 import "./contest-access-panel.css";
 
-type ActionKind =
-  | "rotate"
-  | "grant"
-  | "download-log"
-  | "download-summary";
+type ActionKind = "rotate" | "grant" | "download-log" | "download-summary";
 
 type BusyAction = {
   enrollmentId: string;
@@ -103,7 +99,7 @@ function attemptState(row: ContestEnrollmentAccess) {
     return {
       label: `Попытка ${attempt.number} завершена`,
       detail: attempt.finishedAt
-        ? formatDateTime(attempt.finishedAt) ?? "Завершена"
+        ? (formatDateTime(attempt.finishedAt) ?? "Завершена")
         : "Завершена участником",
       tone: "muted",
     };
@@ -190,9 +186,7 @@ export function ContestAccessPanel({
         [row.id]: result.code,
       }));
       await refreshRows(undefined, true);
-      setNotice(
-        `Новый код для «${row.participant.displayName}» выпущен.`,
-      );
+      setNotice(`Новый код для «${row.participant.displayName}» выпущен.`);
     } catch (caught) {
       setError(actionError(caught, "Не удалось перевыпустить код."));
     } finally {
@@ -256,11 +250,9 @@ export function ContestAccessPanel({
     setError("");
     setNotice("");
     try {
-      const file = await api.downloadEnrollmentTelemetry(
-        contest.id,
-        row.id,
-        { token },
-      );
+      const file = await api.downloadEnrollmentTelemetry(contest.id, row.id, {
+        token,
+      });
       saveDownloadedFile(file);
       setNotice(`Лог действий «${row.participant.displayName}» скачан.`);
     } catch (caught) {
@@ -299,7 +291,9 @@ export function ContestAccessPanel({
       setError("");
       setNotice("Код скопирован в буфер обмена.");
     } catch {
-      setError("Не удалось скопировать код автоматически. Выделите его вручную.");
+      setError(
+        "Не удалось скопировать код автоматически. Выделите его вручную.",
+      );
     }
   }
 
@@ -315,7 +309,9 @@ export function ContestAccessPanel({
           <h1>{contest.title}</h1>
           <p>
             {contest.durationMinutes} минут ·{" "}
-            {contest.status === "published" ? "контест опубликован" : "черновик"}
+            {contest.status === "published"
+              ? "контест опубликован"
+              : "черновик"}
           </p>
         </div>
       </header>
@@ -332,7 +328,10 @@ export function ContestAccessPanel({
               type="button"
               onClick={() => void recoverCodes()}
               disabled={
-                loading || recoveringCodes || busyAction !== null || !rows.length
+                loading ||
+                recoveringCodes ||
+                busyAction !== null ||
+                !rows.length
               }
             >
               {recoveringCodes ? "Получаем…" : "Показать коды"}
@@ -405,6 +404,21 @@ export function ContestAccessPanel({
                     !hasActiveAttempt &&
                     !row.attemptGrantPending;
 
+                  let codeLabel = row.latestCode
+                    ? "Перевыпустить код"
+                    : "Выпустить код";
+                  if (rotateBusy) codeLabel = "Выпускаем…";
+
+                  let grantHint: string | undefined;
+                  if (!row.latestAttempt) {
+                    grantHint =
+                      "Первая попытка уже доступна без дополнительного разрешения";
+                  } else if (hasActiveAttempt) {
+                    grantHint = "Текущая попытка ещё идёт";
+                  } else if (row.attemptGrantPending) {
+                    grantHint = "Новая попытка уже разрешена";
+                  }
+
                   return (
                     <tr key={row.id}>
                       <td data-label="Участник">
@@ -462,15 +476,10 @@ export function ContestAccessPanel({
                             type="button"
                             onClick={() => void rotateCode(row)}
                             disabled={
-                              busyAction !== null ||
-                              row.status === "disabled"
+                              busyAction !== null || row.status === "disabled"
                             }
                           >
-                            {rotateBusy
-                              ? "Выпускаем…"
-                              : row.latestCode
-                                ? "Перевыпустить код"
-                                : "Выпустить код"}
+                            {codeLabel}
                           </button>
                           <button
                             type="button"
@@ -480,15 +489,7 @@ export function ContestAccessPanel({
                               !canGrant ||
                               row.status === "disabled"
                             }
-                            title={
-                              !row.latestAttempt
-                                ? "Первая попытка уже доступна без дополнительного разрешения"
-                                : hasActiveAttempt
-                                  ? "Текущая попытка ещё идёт"
-                                  : row.attemptGrantPending
-                                    ? "Новая попытка уже разрешена"
-                                    : undefined
-                            }
+                            title={grantHint}
                           >
                             {grantBusy
                               ? "Разрешаем…"
@@ -504,9 +505,7 @@ export function ContestAccessPanel({
                           </button>
                           <button
                             type="button"
-                            onClick={() =>
-                              void downloadTelemetrySummary(row)
-                            }
+                            onClick={() => void downloadTelemetrySummary(row)}
                             disabled={busyAction !== null}
                             aria-label={`Скачать AI-саммари участника ${row.participant.displayName}`}
                           >

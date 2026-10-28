@@ -56,11 +56,11 @@ function parseAiTurn(body: UnknownRecord): AiTurn {
     id: readString(body, "id") ?? "",
     status: readString(body, "status") ?? "completed",
     assistantMessage:
-      readNullableString(body, "assistantMessage", "assistant_message") ??
-      null,
+      readNullableString(body, "assistantMessage", "assistant_message") ?? null,
     model: readString(body, "model") ?? "",
     usage: {
-      inputTokens: readNumber(usageValue, "inputTokens", "input_tokens") ?? null,
+      inputTokens:
+        readNumber(usageValue, "inputTokens", "input_tokens") ?? null,
       outputTokens:
         readNumber(usageValue, "outputTokens", "output_tokens") ?? null,
       totalTokens:
@@ -76,17 +76,14 @@ export async function sendAiTurn(
   options: AuthenticatedRequestOptions,
 ): Promise<AiTurn> {
   const body = expectRecord(
-    await request(
-      `/participant/tasks/${encodeURIComponent(taskId)}/ai/turns`,
-      {
-        ...options,
-        method: "POST",
-        body: {
-          clientActionId: input.clientActionId,
-          message: input.message,
-        },
+    await request(`/participant/tasks/${encodeURIComponent(taskId)}/ai/turns`, {
+      ...options,
+      method: "POST",
+      body: {
+        clientActionId: input.clientActionId,
+        message: input.message,
       },
-    ),
+    }),
     "Сервер вернул некорректный ответ ассистента.",
   );
   return parseAiTurn(body);
@@ -116,11 +113,8 @@ export async function getAiTurns(
           status: readString(item, "status") ?? "completed",
           userMessage,
           assistantMessage:
-            readNullableString(
-              item,
-              "assistantMessage",
-              "assistant_message",
-            ) ?? null,
+            readNullableString(item, "assistantMessage", "assistant_message") ??
+            null,
           createdAt: readString(item, "createdAt", "created_at") ?? "",
           completedAt:
             readNullableString(item, "completedAt", "completed_at") ?? null,

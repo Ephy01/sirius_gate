@@ -4,6 +4,7 @@ import itertools
 from fractions import Fraction
 
 import pytest
+from helpers import nested_keys
 
 from app.tasks import evaluate_task, generate_task
 from app.tasks.geo_probability import FAMILY_KEY as GEO_PROBABILITY_FAMILY
@@ -36,16 +37,6 @@ FORBIDDEN_PUBLIC_KEYS = {
     'favorable_outcomes',
     'valid_solution_count',
 }
-
-
-def _nested_keys(value: object) -> set[str]:
-    if isinstance(value, dict):
-        return set(value) | {
-            nested_key for nested_value in value.values() for nested_key in _nested_keys(nested_value)
-        }
-    if isinstance(value, list):
-        return {nested_key for item in value for nested_key in _nested_keys(item)}
-    return set()
 
 
 def _assert_scene_contract(scene: dict) -> None:
@@ -84,7 +75,7 @@ def test_family_contract_determinism_and_privacy() -> None:
                 assert public['family'] == family
                 assert private['family'] == family
                 assert private['difficulty'] == difficulty
-                assert _nested_keys(public).isdisjoint(FORBIDDEN_PUBLIC_KEYS)
+                assert nested_keys(public).isdisjoint(FORBIDDEN_PUBLIC_KEYS)
                 _assert_scene_contract(public['scene'])
                 observed[family].add(public['variant'])
 

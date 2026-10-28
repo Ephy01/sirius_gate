@@ -18,18 +18,21 @@ RESPONSE_HINT = (
 
 
 def _public_piece_types(piece_types: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    return [
-        {
-            'id': str(piece['id']),
-            'label': str(piece['label']),
-            'base_cost': int(piece['base_cost']),
-            'repeat_surcharge': int(piece['repeat_surcharge']),
-            'limit': int(piece['limit']),
-            'move_label': str(piece['move_label']),
-            'offsets': [{'row': int(row), 'col': int(col)} for row, col in piece['offsets']],
-        }
-        for piece in piece_types
-    ]
+    public_pieces = []
+    for piece in piece_types:
+        offsets = [{'row': int(row), 'col': int(col)} for row, col in piece['offsets']]
+        public_pieces.append(
+            {
+                'id': str(piece['id']),
+                'label': str(piece['label']),
+                'base_cost': int(piece['base_cost']),
+                'repeat_surcharge': int(piece['repeat_surcharge']),
+                'limit': int(piece['limit']),
+                'move_label': str(piece['move_label']),
+                'offsets': offsets,
+            }
+        )
+    return public_pieces
 
 
 def _random_witness(
@@ -79,7 +82,12 @@ def _solved_puzzle(
 ) -> tuple[list[tuple[int, int]], int, list[dict[str, Any]], int]:
     """Targets whose cheapest cover needs at least two pieces of at least two types."""
 
-    witness_count = 3 if difficulty <= 2 else 4 if difficulty <= 4 else 5
+    if difficulty <= 2:
+        witness_count = 3
+    elif difficulty <= 4:
+        witness_count = 4
+    else:
+        witness_count = 5
     for _ in range(GENERATION_ATTEMPTS):
         witness = _random_witness(rng, piece_types, witness_count)
         targets = _witness_targets(rng, witness, piece_types, 5 + difficulty)
@@ -132,7 +140,12 @@ def generate_chess_coverage_task(*, seed: int, difficulty: int) -> tuple[dict[st
     difficulty = max(1, min(5, int(difficulty)))
     rng = random.Random(f'{GENERATOR_VERSION}:{seed}:{difficulty}')
     piece_types = [deepcopy(piece) for piece in CUSTOM_PIECES]
-    max_placements = 4 if difficulty <= 2 else 5 if difficulty <= 4 else 6
+    if difficulty <= 2:
+        max_placements = 4
+    elif difficulty <= 4:
+        max_placements = 5
+    else:
+        max_placements = 6
     targets, optimal_cost, solution, solver_nodes = _solved_puzzle(
         rng, piece_types, difficulty, max_placements
     )

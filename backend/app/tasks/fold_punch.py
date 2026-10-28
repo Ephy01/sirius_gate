@@ -61,9 +61,10 @@ def _forward_fold_stacks(folds: list[tuple[str, str]]) -> tuple[dict[Cell, list[
 
     width = SHEET_SIZE
     height = SHEET_SIZE
-    stacks: dict[Cell, list[Cell]] = {
-        (row, column): [(row, column)] for row in range(height) for column in range(width)
-    }
+    stacks: dict[Cell, list[Cell]] = {}
+    for row in range(height):
+        for column in range(width):
+            stacks[row, column] = [(row, column)]
     triangle = False
     for axis, direction in folds:
         next_stacks: dict[Cell, list[Cell]] = {}

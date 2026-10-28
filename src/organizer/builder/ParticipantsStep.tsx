@@ -1,7 +1,11 @@
 import { newParticipant } from "./draft";
 import type { ContestBuilderState } from "./useContestBuilder";
 
-export function ParticipantsStep({ builder }: { builder: ContestBuilderState }) {
+export function ParticipantsStep({
+  builder,
+}: {
+  builder: ContestBuilderState;
+}) {
   const {
     participants,
     setParticipants,

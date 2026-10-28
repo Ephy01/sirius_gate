@@ -50,7 +50,10 @@ function parseGridZendoState(
     }
   }
   if (!variant || Object.keys(cards).length === 0) {
-    throw invalidResponse("Сервер вернул некорректные узоры grid_zendo.", state);
+    throw invalidResponse(
+      "Сервер вернул некорректные узоры grid_zendo.",
+      state,
+    );
   }
 
   return {
@@ -101,9 +104,7 @@ function GridZendoScene({
   const observations = Array.isArray(content.probe_observations)
     ? content.probe_observations
     : [];
-  const drawnPattern = drawn
-    .map((cell) => (cell ? "1" : "0"))
-    .join("");
+  const drawnPattern = drawn.map((cell) => (cell ? "1" : "0")).join("");
 
   return (
     <figure className="grid-zendo" aria-label="Узоры на сетке">
@@ -195,9 +196,8 @@ export const gridZendo: TaskKind<GridZendoPublicState> = {
   }),
   commandGuide: () => (
     <>
-      Пробы рисуются: закрасьте клетки в блоке «Свой узор» и
-      нажмите «Проверить узор», или отправьте{" "}
-      <code>/test &lt;25 нулей и единиц&gt;</code>.{" "}
+      Пробы рисуются: закрасьте клетки в блоке «Свой узор» и нажмите «Проверить
+      узор», или отправьте <code>/test &lt;25 нулей и единиц&gt;</code>.{" "}
       <code>/hint</code> — платная подсказка: итоговый балл умножается на 0.7.
     </>
   ),

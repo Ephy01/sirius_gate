@@ -4,11 +4,9 @@ dist/
 .env
 .env.*
 !.env.example
-!.env.production.example
 backups/
 exports/
 PROJECT_CONTEXT.md
-.deploy-previous-revision
 backend/.venv/
 .pytest_cache/
 .ruff_cache/
@@ -22,3 +20,4 @@ __pycache__/
 *.bundle
 .claude/
 .understand-anything/
+*.egg-info/

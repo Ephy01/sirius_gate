@@ -39,7 +39,7 @@ def _is_in_region(region: str, file_index: int, rank_index: int) -> bool:
 
 
 def _serialize_placements(placements: list[tuple[int, int, str]]) -> list[list[str | None]]:
-    board: list[list[str | None]] = [[None for _ in range(8)] for _ in range(8)]
+    board: list[list[str | None]] = [[None] * 8 for _ in range(8)]
     for square, color_index, piece_code in placements:
         file_index = square % 8
         rank_index = square // 8

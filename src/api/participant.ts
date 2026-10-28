@@ -147,17 +147,13 @@ export async function getParticipantContext(
     "Сервер вернул некорректный контекст участника.",
   );
   const attempt = body.activeAttempt ?? body.active_attempt;
+  const parsedAttempt = attempt == null ? attempt : parseAttempt(attempt);
 
   return {
     contest: parseContestSummary(body.contest),
     participant: parseParticipant(body.participant),
     enrollment: parseEnrollment(body.enrollment),
-    attempt:
-      attempt === null
-        ? null
-        : attempt === undefined
-          ? undefined
-          : parseAttempt(attempt),
+    attempt: parsedAttempt,
   };
 }
 
@@ -212,11 +208,15 @@ export async function startAttempt(
     method: "POST",
     body: input,
   });
-  const attempt = isRecord(body) && body.attempt !== undefined ? body.attempt : body;
+  const attempt =
+    isRecord(body) && body.attempt !== undefined ? body.attempt : body;
 
   return {
     attempt: parseAttempt(attempt),
-    created: isRecord(body) && typeof body.created === "boolean" ? body.created : false,
+    created:
+      isRecord(body) && typeof body.created === "boolean"
+        ? body.created
+        : false,
   };
 }
 
@@ -256,14 +256,11 @@ export async function answerTask(
   options: AuthenticatedRequestOptions,
 ): Promise<TaskActionResponse> {
   const body = expectRecord(
-    await request(
-      `/participant/tasks/${encodeURIComponent(taskId)}/answer`,
-      {
-        ...options,
-        method: "POST",
-        body: { answer },
-      },
-    ),
+    await request(`/participant/tasks/${encodeURIComponent(taskId)}/answer`, {
+      ...options,
+      method: "POST",
+      body: { answer },
+    }),
     "Сервер вернул некорректное подтверждение ответа.",
   );
 
@@ -280,21 +277,20 @@ export async function interactWithTask(
   input: TaskInteractionInput,
   options: AuthenticatedRequestOptions,
 ): Promise<TaskInteractionResponse> {
+  const payload: Record<string, unknown> = {
+    action_type: input.actionType,
+    client_action_id: input.clientActionId,
+  };
+  if (input.actionType === "probe") payload.probe = input.probe;
+  if (input.actionType === "apply_op") payload.op_id = input.opId;
+
   const body = expectRecord(
     await request(
       `/participant/tasks/${encodeURIComponent(taskId)}/interactions`,
       {
         ...options,
         method: "POST",
-        body: {
-          action_type: input.actionType,
-          ...(input.actionType === "probe"
-            ? { probe: input.probe }
-            : input.actionType === "apply_op"
-              ? { op_id: input.opId }
-              : {}),
-          client_action_id: input.clientActionId,
-        },
+        body: payload,
       },
     ),
     "Сервер вернул некорректный результат хода.",
@@ -335,13 +331,10 @@ export async function skipTask(
   options: AuthenticatedRequestOptions,
 ): Promise<TaskActionResponse> {
   const body = expectRecord(
-    await request(
-      `/participant/tasks/${encodeURIComponent(taskId)}/skip`,
-      {
-        ...options,
-        method: "POST",
-      },
-    ),
+    await request(`/participant/tasks/${encodeURIComponent(taskId)}/skip`, {
+      ...options,
+      method: "POST",
+    }),
     "Сервер вернул некорректное подтверждение пропуска.",
   );
 

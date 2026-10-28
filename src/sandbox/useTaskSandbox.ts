@@ -56,8 +56,7 @@ function failureOf(caught: unknown, retry?: () => void): SandboxFailure {
   if (!(caught instanceof ApiError)) {
     return {
       inTaskCode: false,
-      message:
-        caught instanceof Error ? caught.message : "Запрос не выполнен.",
+      message: caught instanceof Error ? caught.message : "Запрос не выполнен.",
       retry,
     };
   }

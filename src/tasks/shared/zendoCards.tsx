@@ -11,7 +11,10 @@ function contentList(content: Record<string, unknown>, key: string): unknown[] {
   return Array.isArray(items) ? items : [];
 }
 
-function isCard(item: unknown, cardId: string): item is Record<string, unknown> {
+function isCard(
+  item: unknown,
+  cardId: string,
+): item is Record<string, unknown> {
   return isRecord(item) && item.card_id === cardId;
 }
 
@@ -88,6 +91,9 @@ export function ZendoCard({
   children: ReactNode;
 }) {
   const role = cardRole(cardId, content);
+  let tourTarget: string | undefined;
+  if (role === "probe") tourTarget = "probe-card";
+  if (role === "target") tourTarget = "targets";
   const probe =
     role === "probe" && canProbe && onProbe ? () => onProbe(cardId) : undefined;
   return (
@@ -95,13 +101,7 @@ export function ZendoCard({
       className={probe ? `${className} ${probeableClassName}` : className}
       data-role={role}
       data-outcome={cardOutcome(cardId, content) ?? undefined}
-      data-tour={
-        role === "probe"
-          ? "probe-card"
-          : role === "target"
-            ? "targets"
-            : undefined
-      }
+      data-tour={tourTarget}
       role={probe ? "button" : undefined}
       tabIndex={probe ? 0 : undefined}
       onClick={probe}

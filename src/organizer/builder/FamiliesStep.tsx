@@ -41,8 +41,8 @@ function ScriptedFamily({
         <small>{`${family.key} · ровно один раз`}</small>
       </header>
       <p>
-        Задача с развёрнутым ответом появится на указанной позиции и
-        не участвует в случайной ротации семейств.
+        Задача с развёрнутым ответом появится на указанной позиции и не
+        участвует в случайной ротации семейств.
       </p>
       <div className="scripted-family__settings">
         <label>
@@ -92,11 +92,9 @@ export function FamiliesStep({ builder }: { builder: ContestBuilderState }) {
     updateFamily,
   } = builder;
 
-  return (
-    <section aria-labelledby="builderFamiliesTitle">
-      <span className="builder-section-label">02 · семейства</span>
-      <h2 id="builderFamiliesTitle">Контент траектории</h2>
-      {catalogError ? (
+  function renderFamilies() {
+    if (catalogError)
+      return (
         <div className="family-catalog-state" role="alert">
           <p>{catalogError}</p>
           <button
@@ -107,98 +105,106 @@ export function FamiliesStep({ builder }: { builder: ContestBuilderState }) {
             Повторить
           </button>
         </div>
-      ) : !catalog ? (
+      );
+    if (!catalog)
+      return (
         <p className="family-catalog-state" role="status">
           Загружаем семейства задач…
         </p>
-      ) : (
-        <>
-          {scripted && <ScriptedFamily family={scripted} builder={builder} />}
-          <div className="family-list">
-            {families.map((family) => {
-              const { card } = family;
-              return (
-                <article
-                  className={family.enabled ? "is-enabled" : ""}
-                  key={family.key}
-                >
-                  <header>
-                    <label>
-                      <input
-                        type="checkbox"
-                        checked={family.enabled}
-                        onChange={(event) =>
-                          updateFamily(family.key, {
-                            enabled: event.target.checked,
-                          })
-                        }
-                      />
-                      <span>{card.title}</span>
-                    </label>
-                    <small>
-                      {family.key}
-                      {family.skin !== null && <> · {family.skin}</>}
-                    </small>
-                  </header>
-                  <p>{card.description}</p>
-                  <div>
-                    <label>
-                      Вес
-                      <input
-                        type="number"
-                        aria-label={`Вес семейства ${card.title}`}
-                        min={1}
-                        max={100}
-                        disabled={!family.enabled}
-                        value={family.weight}
-                        onChange={(event) =>
-                          updateFamily(family.key, {
-                            weight: numericDraft(event.target.value),
-                          })
-                        }
-                      />
-                    </label>
-                    <label>
-                      Старт
-                      <input
-                        type="number"
-                        aria-label={`Начальная сложность ${card.title}`}
-                        min={card.minDifficulty}
-                        max={card.maxDifficulty}
-                        disabled={!family.enabled}
-                        value={family.initialDifficulty}
-                        onChange={(event) =>
-                          updateFamily(family.key, {
-                            initialDifficulty: numericDraft(
-                              event.target.value,
-                            ),
-                          })
-                        }
-                      />
-                    </label>
-                    <label>
-                      Максимум
-                      <input
-                        type="number"
-                        aria-label={`Максимальная сложность ${card.title}`}
-                        min={card.minDifficulty}
-                        max={card.maxDifficulty}
-                        disabled={!family.enabled}
-                        value={family.maxDifficulty}
-                        onChange={(event) =>
-                          updateFamily(family.key, {
-                            maxDifficulty: numericDraft(event.target.value),
-                          })
-                        }
-                      />
-                    </label>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </>
-      )}
+      );
+    return (
+      <>
+        {scripted && <ScriptedFamily family={scripted} builder={builder} />}
+        <div className="family-list">
+          {families.map((family) => {
+            const { card } = family;
+            return (
+              <article
+                className={family.enabled ? "is-enabled" : ""}
+                key={family.key}
+              >
+                <header>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={family.enabled}
+                      onChange={(event) =>
+                        updateFamily(family.key, {
+                          enabled: event.target.checked,
+                        })
+                      }
+                    />
+                    <span>{card.title}</span>
+                  </label>
+                  <small>
+                    {family.key}
+                    {family.skin !== null && <> · {family.skin}</>}
+                  </small>
+                </header>
+                <p>{card.description}</p>
+                <div>
+                  <label>
+                    Вес
+                    <input
+                      type="number"
+                      aria-label={`Вес семейства ${card.title}`}
+                      min={1}
+                      max={100}
+                      disabled={!family.enabled}
+                      value={family.weight}
+                      onChange={(event) =>
+                        updateFamily(family.key, {
+                          weight: numericDraft(event.target.value),
+                        })
+                      }
+                    />
+                  </label>
+                  <label>
+                    Старт
+                    <input
+                      type="number"
+                      aria-label={`Начальная сложность ${card.title}`}
+                      min={card.minDifficulty}
+                      max={card.maxDifficulty}
+                      disabled={!family.enabled}
+                      value={family.initialDifficulty}
+                      onChange={(event) =>
+                        updateFamily(family.key, {
+                          initialDifficulty: numericDraft(event.target.value),
+                        })
+                      }
+                    />
+                  </label>
+                  <label>
+                    Максимум
+                    <input
+                      type="number"
+                      aria-label={`Максимальная сложность ${card.title}`}
+                      min={card.minDifficulty}
+                      max={card.maxDifficulty}
+                      disabled={!family.enabled}
+                      value={family.maxDifficulty}
+                      onChange={(event) =>
+                        updateFamily(family.key, {
+                          maxDifficulty: numericDraft(event.target.value),
+                        })
+                      }
+                    />
+                  </label>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </>
+    );
+  }
+
+  return (
+    <section aria-labelledby="builderFamiliesTitle">
+      <span className="builder-section-label">02 · семейства</span>
+      <h2 id="builderFamiliesTitle">Контент траектории</h2>
+      {renderFamilies()}
     </section>
   );
 }

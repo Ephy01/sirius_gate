@@ -5,6 +5,7 @@ from __future__ import annotations
 from copy import deepcopy
 
 from fastapi.testclient import TestClient
+from helpers import nested_keys
 from sqlalchemy import select
 
 from app.config import Settings
@@ -31,16 +32,6 @@ FORBIDDEN_PUBLIC_KEYS = {
 }
 
 
-def _nested_keys(value: object) -> set[str]:
-    if isinstance(value, dict):
-        return set(value) | {
-            nested_key for nested_value in value.values() for nested_key in _nested_keys(nested_value)
-        }
-    if isinstance(value, list):
-        return {nested_key for item in value for nested_key in _nested_keys(item)}
-    return set()
-
-
 def auth(token: str) -> dict[str, str]:
     return {'Authorization': f'Bearer {token}'}
 
@@ -62,7 +53,7 @@ def test_wiring_is_deterministic_solvable_and_does_not_leak():
         assert (public, private) == generate_hidden_wiring_task(seed=seed, difficulty=difficulty)
         validate_hidden_wiring_instance(public, private)
         variants[private['variant']] = variants.get(private['variant'], 0) + 1
-        assert _nested_keys(public).isdisjoint(FORBIDDEN_PUBLIC_KEYS)
+        assert nested_keys(public).isdisjoint(FORBIDDEN_PUBLIC_KEYS)
         assert public['legend'] == 'Кнопки срабатывают только парами.'
         assert public['chords_remaining'] == CHORD_BUDGET
         if private['variant'] == REACH_VARIANT:

@@ -49,11 +49,13 @@ function parseFoldPunchState(
         ) {
           return [];
         }
-        return [{
-          axis,
-          direction,
-          label: readString(item, "label") ?? direction,
-        }];
+        return [
+          {
+            axis,
+            direction,
+            label: readString(item, "label") ?? direction,
+          },
+        ];
       })
     : [];
   const folded = isRecord(state.folded) ? state.folded : {};
@@ -69,7 +71,12 @@ function parseFoldPunchState(
       : null;
   const width = readNumber(folded, "width");
   const height = readNumber(folded, "height");
-  if (folds.length === 0 || !holes || width === undefined || height === undefined) {
+  if (
+    folds.length === 0 ||
+    !holes ||
+    width === undefined ||
+    height === undefined
+  ) {
     throw invalidResponse("Сервер вернул некорректную задачу дырокола.", state);
   }
 
@@ -107,9 +114,7 @@ function FoldPunchScene({
   );
   const markedCells = marked
     .map((cell, index) =>
-      cell
-        ? `${Math.floor(index / size) + 1},${(index % size) + 1}`
-        : null,
+      cell ? `${Math.floor(index / size) + 1},${(index % size) + 1}` : null,
     )
     .filter((cell): cell is string => cell !== null);
 
@@ -143,8 +148,7 @@ function FoldPunchScene({
               (_, index) => {
                 const row = Math.floor(index / state.folded.width);
                 const column = index % state.folded.width;
-                const outside =
-                  state.folded.triangle && column > row;
+                const outside = state.folded.triangle && column > row;
                 return (
                   <i
                     className={[
@@ -212,9 +216,9 @@ export const foldPunch: TaskKind<FoldPunchPublicState> = {
   ),
   answerGuide: () => (
     <>
-      Кликните клетки на развёрнутом листе и нажмите «Отправить
-      отмеченные клетки», или отправьте ответ в чате (пример:{" "}
-      <code>/answer 2,3 5,8</code> — строка,столбец).
+      Кликните клетки на развёрнутом листе и нажмите «Отправить отмеченные
+      клетки», или отправьте ответ в чате (пример: <code>/answer 2,3 5,8</code>{" "}
+      — строка,столбец).
     </>
   ),
   metaLines: () => [

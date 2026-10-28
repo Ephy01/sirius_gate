@@ -35,15 +35,11 @@ function contentDispositionFilename(value: string | null): string | undefined {
     return quotedMatch[1].replace(/\\(["\\])/g, "$1");
   }
 
-  return value
-    .match(/(?:^|;)\s*filename\s*=\s*([^;]+)/i)?.[1]
-    ?.trim();
+  return value.match(/(?:^|;)\s*filename\s*=\s*([^;]+)/i)?.[1]?.trim();
 }
 
 function sanitizeFilename(value: string): string {
-  return Array.from(
-    value.replace(/[\u0000-\u001f\u007f/\\]/g, "_").trim(),
-  )
+  return Array.from(value.replace(/[\u0000-\u001f\u007f/\\]/g, "_").trim())
     .slice(0, 180)
     .join("")
     .replace(/^\.+$/, "");

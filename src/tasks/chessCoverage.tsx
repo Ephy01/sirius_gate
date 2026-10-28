@@ -82,16 +82,18 @@ function parseChessCoverageState(
         ) {
           return [];
         }
-        return [{
-          id,
-          label: readString(item, "label") ?? id,
-          baseCost,
-          repeatSurcharge,
-          limit,
-          moveLabel:
-            readString(item, "moveLabel", "move_label") ?? "особый прыжок",
-          offsets,
-        }];
+        return [
+          {
+            id,
+            label: readString(item, "label") ?? id,
+            baseCost,
+            repeatSurcharge,
+            limit,
+            moveLabel:
+              readString(item, "moveLabel", "move_label") ?? "особый прыжок",
+            offsets,
+          },
+        ];
       })
     : [];
   const placements = Array.isArray(state.placements)
@@ -196,7 +198,9 @@ function ChessCoverageScene({
                 className={[
                   "coverage-piece-card",
                   activePiece === piece.id ? "is-active" : "",
-                ].filter(Boolean).join(" ")}
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
                 aria-pressed={activePiece === piece.id}
                 disabled={!canAct || exhausted || placementLimitReached}
                 onClick={() => setActivePiece(piece.id)}
@@ -211,7 +215,9 @@ function ChessCoverageScene({
                 </span>
                 <span className="coverage-piece-card__cost">
                   {exhausted ? "лимит" : `следующая: ${nextCost}`}
-                  <small>{count} / {piece.limit}</small>
+                  <small>
+                    {count} / {piece.limit}
+                  </small>
                 </span>
               </button>
             );
@@ -222,16 +228,22 @@ function ChessCoverageScene({
           <div className="coverage-move-rule" aria-live="polite">
             <MovePattern piece={activeDefinition} />
             <p>
-              <strong>{pieceGlyph("w", activeDefinition.id)} {activeDefinition.label}</strong>
+              <strong>
+                {pieceGlyph("w", activeDefinition.id)} {activeDefinition.label}
+              </strong>
               атакует только отмеченные клетки и перепрыгивает всё между ними.
               Стоимость: {activeDefinition.baseCost}, затем +
-              {activeDefinition.repeatSurcharge} за каждую уже поставленную фигуру
-              этого типа.
+              {activeDefinition.repeatSurcharge} за каждую уже поставленную
+              фигуру этого типа.
             </p>
           </div>
         )}
 
-        <div className="coverage-placement-board" role="grid" aria-label="Доска 8 на 8">
+        <div
+          className="coverage-placement-board"
+          role="grid"
+          aria-label="Доска 8 на 8"
+        >
           {Array.from({ length: 64 }, (_, index) => {
             const row = Math.floor(index / 8);
             const col = index % 8;
@@ -241,11 +253,12 @@ function ChessCoverageScene({
             const isCovered = covered.has(key);
             const canPlace = Boolean(
               canAct &&
-              activeDefinition &&
-              !target &&
-              !placement &&
-              !placementLimitReached &&
-              (state.pieceCounts[activeDefinition.id] ?? 0) < activeDefinition.limit,
+                activeDefinition &&
+                !target &&
+                !placement &&
+                !placementLimitReached &&
+                (state.pieceCounts[activeDefinition.id] ?? 0) <
+                  activeDefinition.limit,
             );
             const canRemove = canAct && Boolean(placement);
             return (
@@ -257,7 +270,9 @@ function ChessCoverageScene({
                   (row + col) % 2 ? "is-dark" : "",
                   target ? "is-target" : "",
                   isCovered ? "is-covered" : "",
-                ].filter(Boolean).join(" ")}
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
                 disabled={!canPlace && !canRemove}
                 aria-label={
                   placement
@@ -274,23 +289,35 @@ function ChessCoverageScene({
                 key={key}
               >
                 {row === 7 && (
-                  <span className="coverage-placement-board__file" aria-hidden="true">
+                  <span
+                    className="coverage-placement-board__file"
+                    aria-hidden="true"
+                  >
                     {String.fromCharCode(65 + col)}
                   </span>
                 )}
                 {col === 0 && (
-                  <span className="coverage-placement-board__rank" aria-hidden="true">
+                  <span
+                    className="coverage-placement-board__rank"
+                    aria-hidden="true"
+                  >
                     {row + 1}
                   </span>
                 )}
                 {target && (
-                  <span className="coverage-placement-board__target" aria-hidden="true">
+                  <span
+                    className="coverage-placement-board__target"
+                    aria-hidden="true"
+                  >
                     {isCovered ? "●" : "○"}
                   </span>
                 )}
                 {placement && (
                   <>
-                    <span className="coverage-placement-board__piece" aria-hidden="true">
+                    <span
+                      className="coverage-placement-board__piece"
+                      aria-hidden="true"
+                    >
                       {pieceGlyph("w", placement.piece)}
                     </span>
                     <b aria-hidden="true">{placement.cost}</b>
@@ -303,9 +330,22 @@ function ChessCoverageScene({
 
         <div className="coverage-placement-footer">
           <dl>
-            <div><dt>Покрыто</dt><dd>{state.coveredTargets.length} / {state.targets.length}</dd></div>
-            <div><dt>Стоимость</dt><dd>{state.totalCost}</dd></div>
-            <div><dt>Фигур</dt><dd>{state.placements.length} / {state.maxPlacements}</dd></div>
+            <div>
+              <dt>Покрыто</dt>
+              <dd>
+                {state.coveredTargets.length} / {state.targets.length}
+              </dd>
+            </div>
+            <div>
+              <dt>Стоимость</dt>
+              <dd>{state.totalCost}</dd>
+            </div>
+            <div>
+              <dt>Фигур</dt>
+              <dd>
+                {state.placements.length} / {state.maxPlacements}
+              </dd>
+            </div>
           </dl>
           <div className="coverage-placement-actions">
             <button
@@ -335,7 +375,10 @@ function MovePattern({ piece }: { piece: ChessCoveragePieceType }) {
     piece.offsets.map((offset) => `${offset.row + 3}:${offset.col + 3}`),
   );
   return (
-    <span className="coverage-move-pattern" aria-label={`Схема хода: ${piece.moveLabel}`}>
+    <span
+      className="coverage-move-pattern"
+      aria-label={`Схема хода: ${piece.moveLabel}`}
+    >
       {Array.from({ length: 49 }, (_, index) => {
         const row = Math.floor(index / 7);
         const col = index % 7;
@@ -344,7 +387,9 @@ function MovePattern({ piece }: { piece: ChessCoveragePieceType }) {
             className={[
               row === 3 && col === 3 ? "is-origin" : "",
               attacked.has(`${row}:${col}`) ? "is-attacked" : "",
-            ].filter(Boolean).join(" ")}
+            ]
+              .filter(Boolean)
+              .join(" ")}
             key={`${row}:${col}`}
           />
         );
@@ -381,15 +426,14 @@ export const chessCoverage: TaskKind<ChessCoveragePublicState> = {
   }),
   answerGuide: () => (
     <>
-      Выберите тип фигуры в палитре, расставьте фигуры на доске
-      и зафиксируйте решение кнопкой под доской или командой{" "}
-      <code>/answer done</code>.
+      Выберите тип фигуры в палитре, расставьте фигуры на доске и зафиксируйте
+      решение кнопкой под доской или командой <code>/answer done</code>.
     </>
   ),
   commandGuide: () => (
     <>
-      Нажатие на установленную фигуру убирает её ·{" "}
-      <code>/reset</code> — очистить доску.
+      Нажатие на установленную фигуру убирает её · <code>/reset</code> —
+      очистить доску.
     </>
   ),
   answerExample: () => "/answer done",

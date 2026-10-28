@@ -149,16 +149,14 @@ export function sandboxTaskBody(input: SandboxTaskInput) {
 }
 
 export function sandboxInteractionBody(input: SandboxInteractionInput) {
-  return {
+  const body: Record<string, unknown> = {
     family: input.family,
     action_type: input.actionType,
-    ...(input.actionType === "probe"
-      ? { probe: input.probe }
-      : input.actionType === "apply_op"
-        ? { op_id: input.opId }
-        : {}),
     state: input.stateText,
   };
+  if (input.actionType === "probe") body.probe = input.probe;
+  if (input.actionType === "apply_op") body.op_id = input.opId;
+  return body;
 }
 
 export function sandboxAnswerBody(input: SandboxAnswerInput) {

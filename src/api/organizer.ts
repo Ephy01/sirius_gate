@@ -142,7 +142,10 @@ function parseAccessCodeStatus(value: unknown): AccessCodeStatus {
 
 function parseAccessCodeOverview(value: unknown): AccessCodeOverview | null {
   if (value === null || value === undefined) return null;
-  const record = expectRecord(value, "Сервер вернул некорректные данные кода доступа.");
+  const record = expectRecord(
+    value,
+    "Сервер вернул некорректные данные кода доступа.",
+  );
 
   return {
     id: requiredString(record, "code.id", "id"),
@@ -157,7 +160,10 @@ function parseAccessCodeOverview(value: unknown): AccessCodeOverview | null {
 
 function parseAttemptOverview(value: unknown): AttemptOverview | null {
   if (value === null || value === undefined) return null;
-  const record = expectRecord(value, "Сервер вернул некорректные данные попытки.");
+  const record = expectRecord(
+    value,
+    "Сервер вернул некорректные данные попытки.",
+  );
 
   return {
     id: requiredString(record, "attempt.id", "id"),
@@ -187,12 +193,15 @@ function parseContestEnrollmentAccess(
     participant,
     status: parseEnrollmentStatus(record.status),
     createdAt: readString(record, "createdAt", "created_at"),
-    latestCode: parseAccessCodeOverview(record.latestCode ?? record.latest_code),
+    latestCode: parseAccessCodeOverview(
+      record.latestCode ?? record.latest_code,
+    ),
     latestAttempt: parseAttemptOverview(
       record.latestAttempt ?? record.latest_attempt,
     ),
     attemptGrantPending:
-      record.attemptGrantPending === true || record.attempt_grant_pending === true,
+      record.attemptGrantPending === true ||
+      record.attempt_grant_pending === true,
   };
 }
 
@@ -202,7 +211,10 @@ function parseGeneratedCodes(body: unknown): GenerateCodesResponse {
 
   return {
     codes: items.map((value) => {
-      const item = expectRecord(value, "Сервер вернул некорректный код доступа.");
+      const item = expectRecord(
+        value,
+        "Сервер вернул некорректный код доступа.",
+      );
       const participant = isRecord(item.participant) ? item.participant : {};
 
       return {
@@ -378,7 +390,10 @@ export async function addEnrollments(
       },
     },
   );
-  const items = unwrapItems(body, "Сервер вернул некорректный список регистраций.");
+  const items = unwrapItems(
+    body,
+    "Сервер вернул некорректный список регистраций.",
+  );
 
   return {
     enrollments: items.map(parseEnrollment),
@@ -502,10 +517,10 @@ export async function recoverCodes(
   options: AuthenticatedRequestOptions,
 ): Promise<GenerateCodesResponse> {
   return parseGeneratedCodes(
-    await request(
-      `/contests/${encodeURIComponent(contestId)}/codes/recover`,
-      { ...options, method: "POST" },
-    ),
+    await request(`/contests/${encodeURIComponent(contestId)}/codes/recover`, {
+      ...options,
+      method: "POST",
+    }),
   );
 }
 

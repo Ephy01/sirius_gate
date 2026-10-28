@@ -48,13 +48,13 @@ class _Layout:
 
 
 def _leaper_vectors(a: int, b: int) -> tuple[Point, ...]:
-    vectors = {
-        (row_sign * row_delta, col_sign * col_delta)
-        for row_delta, col_delta in {(a, b), (b, a)}
-        for row_sign in (-1, 1)
-        for col_sign in (-1, 1)
-        if row_delta or col_delta
-    }
+    vectors = set()
+    for row_delta, col_delta in {(a, b), (b, a)}:
+        if row_delta == 0 and col_delta == 0:
+            continue
+        for row_sign in (-1, 1):
+            for col_sign in (-1, 1):
+                vectors.add((row_sign * row_delta, col_sign * col_delta))
     return tuple(sorted(vectors))
 
 
@@ -182,8 +182,16 @@ def _find_route(rng: random.Random, layout: _Layout, reachable: bool, difficulty
 
 
 def _layout_with_route(rng: random.Random, difficulty: int, reachable: bool) -> tuple[_Layout, Route]:
-    size = 6 if difficulty == 1 else 7 if difficulty <= 3 else 8
-    points = [(row, col) for row in range(size) for col in range(size)]
+    if difficulty == 1:
+        size = 6
+    elif difficulty <= 3:
+        size = 7
+    else:
+        size = 8
+    points = []
+    for row in range(size):
+        for col in range(size):
+            points.append((row, col))
     for attempt in range(MAX_GENERATION_ATTEMPTS):
         layout = _random_layout(rng, difficulty, attempt, size, points)
         if layout is None:

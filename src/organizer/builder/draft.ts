@@ -1,8 +1,4 @@
-import type {
-  ContestSummary,
-  TaskFamily,
-  TaskFamilyCatalog,
-} from "../../api";
+import type { ContestSummary, TaskFamily, TaskFamilyCatalog } from "../../api";
 import type { TaskFamilyConfig } from "../families";
 
 export type NumericDraft = number | "";

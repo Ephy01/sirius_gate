@@ -4,6 +4,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from fastapi.testclient import TestClient
+from helpers import nested_keys
 from sqlalchemy import select
 
 from app.config import Settings
@@ -26,16 +27,6 @@ GEOMETRY_PRIVATE_KEYS = {
 
 def auth(token: str) -> dict[str, str]:
     return {'Authorization': f'Bearer {token}'}
-
-
-def _nested_keys(value) -> set[str]:
-    if isinstance(value, dict):
-        return set(value) | {
-            nested_key for nested_value in value.values() for nested_key in _nested_keys(nested_value)
-        }
-    if isinstance(value, list):
-        return {nested_key for nested_value in value for nested_key in _nested_keys(nested_value)}
-    return set()
 
 
 def _settings(database_path: Path) -> Settings:
@@ -251,7 +242,7 @@ def test_geo_zendo_probe_updates_public_state_without_leaking_truths(tmp_path):
         task = current_response.json()['task']
         assert task['family'] == 'geo_zendo'
         assert task['public_state']['interaction']['mode'] == 'probe_then_answer'
-        assert _nested_keys(task).isdisjoint(GEOMETRY_PRIVATE_KEYS)
+        assert nested_keys(task).isdisjoint(GEOMETRY_PRIVATE_KEYS)
 
         initial_content = task['public_state']['content']
         probe_id = initial_content['probe_cards'][0]['card_id']
@@ -274,7 +265,7 @@ def test_geo_zendo_probe_updates_public_state_without_leaking_truths(tmp_path):
         assert probe_result['completed'] is False
         assert probe_result['client_action_id'] == 'geometry-zendo-probe-1'
         assert probe_result['task']['status'] == 'active'
-        assert _nested_keys(probe_result['task']).isdisjoint(GEOMETRY_PRIVATE_KEYS)
+        assert nested_keys(probe_result['task']).isdisjoint(GEOMETRY_PRIVATE_KEYS)
 
         updated_content = probe_result['task']['public_state']['content']
         assert updated_content['probes_remaining'] == initial_remaining - 1
@@ -294,7 +285,7 @@ def test_geo_zendo_probe_updates_public_state_without_leaking_truths(tmp_path):
         )
         assert answer_response.status_code == 200
         assert answer_response.json()['task']['status'] == 'answered'
-        assert _nested_keys(answer_response.json()['task']).isdisjoint(GEOMETRY_PRIVATE_KEYS)
+        assert nested_keys(answer_response.json()['task']).isdisjoint(GEOMETRY_PRIVATE_KEYS)
 
         with application.state.database.session_factory() as session:
             stored = session.get(TaskInstance, task['id'])

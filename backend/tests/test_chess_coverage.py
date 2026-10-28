@@ -82,7 +82,12 @@ def test_placement_is_logged_resettable_and_exactly_scored():
 def test_repeated_piece_cost_increases_and_piece_can_be_removed():
     public, private = generate_chess_coverage_task(seed=8, difficulty=2)
     targets = {tuple(point) for point in private['targets']}
-    squares = [(row, col) for row in range(8) for col in range(8) if (row, col) not in targets][:2]
+    squares = []
+    for row in range(8):
+        for col in range(8):
+            if (row, col) not in targets:
+                squares.append((row, col))
+    squares = squares[:2]
     first = transition_chess_coverage_action(
         action_type='apply_op',
         op_id=f'place:Q:{squares[0][0]}:{squares[0][1]}',

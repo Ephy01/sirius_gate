@@ -86,7 +86,9 @@ function parseAccessSession(value: unknown): AccessSession | null {
     participant: parseOptional(value.participant, parseParticipant),
     enrollment: parseOptional(value.enrollment, parseEnrollment),
     attempt:
-      value.attempt === null ? null : parseOptional(value.attempt, parseAttempt),
+      value.attempt === null
+        ? null
+        : parseOptional(value.attempt, parseAttempt),
   };
 }
 

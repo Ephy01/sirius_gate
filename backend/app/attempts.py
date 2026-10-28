@@ -57,7 +57,11 @@ def expire_attempt_if_needed(session: Session, attempt: Attempt, now: datetime) 
 
 def expire_stale_attempts(session: Session, attempts: list[Attempt]) -> None:
     now = utc_now()
-    if any([expire_attempt_if_needed(session, attempt, now) for attempt in attempts]):
+    changed = False
+    for attempt in attempts:
+        if expire_attempt_if_needed(session, attempt, now):
+            changed = True
+    if changed:
         session.commit()
 
 

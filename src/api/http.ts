@@ -93,10 +93,12 @@ export async function send(path: string, init: RequestInit): Promise<Response> {
   try {
     response = await fetch(`${API_BASE_URL}${path}`, init);
   } catch (error) {
-    if (error instanceof DOMException && error.name === "AbortError") throw error;
+    if (error instanceof DOMException && error.name === "AbortError")
+      throw error;
     throw new ApiError(0, {
       code: "network_error",
-      message: "Не удалось связаться с сервером. Проверьте подключение и повторите попытку.",
+      message:
+        "Не удалось связаться с сервером. Проверьте подключение и повторите попытку.",
       details: error,
     });
   }
@@ -118,7 +120,8 @@ export async function request(
   options: RequestOptions = {},
 ): Promise<unknown> {
   const headers = new Headers({ Accept: "application/json" });
-  if (options.body !== undefined) headers.set("Content-Type", "application/json");
+  if (options.body !== undefined)
+    headers.set("Content-Type", "application/json");
   if (options.token) headers.set("Authorization", `Bearer ${options.token}`);
 
   const response = await send(path, {

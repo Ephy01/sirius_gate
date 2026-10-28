@@ -186,7 +186,11 @@ def _canonical(points: set[tuple[int, int]]) -> PointConfig:
 
 def _random_config(rng: random.Random, *, count: int | None = None) -> PointConfig:
     size = count if count is not None else rng.randint(MIN_POINTS, MAX_POINTS)
-    cells = rng.sample([(x, y) for x in range(GRID_SIZE) for y in range(GRID_SIZE)], size)
+    available_cells = []
+    for x in range(GRID_SIZE):
+        for y in range(GRID_SIZE):
+            available_cells.append((x, y))
+    cells = rng.sample(available_cells, size)
     return _canonical(set(cells))
 
 

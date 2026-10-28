@@ -292,7 +292,10 @@ export function ParticipantWorkspace({
       target.selectionStart !== null &&
       target.selectionEnd !== null
     ) {
-      selectedText = target.value.slice(target.selectionStart, target.selectionEnd);
+      selectedText = target.value.slice(
+        target.selectionStart,
+        target.selectionEnd,
+      );
     } else {
       selectedText = window.getSelection()?.toString() ?? "";
     }
@@ -316,7 +319,10 @@ export function ParticipantWorkspace({
 
   return (
     <main className="participant-workspace" onCopy={recordCopy}>
-      <section className="participant-task" aria-label={`Задача ${task.ordinal}`}>
+      <section
+        className="participant-task"
+        aria-label={`Задача ${task.ordinal}`}
+      >
         <header className="participant-task__header">
           <p>Задача {task.ordinal}</p>
           <TaskProgress items={taskProgress} />
@@ -345,7 +351,10 @@ export function ParticipantWorkspace({
       </section>
 
       <aside className="participant-console" aria-label="Чат и команды">
-        <header className="participant-console__header" style={{ justifyContent: "flex-end", gap: "8px" }}>
+        <header
+          className="participant-console__header"
+          style={{ justifyContent: "flex-end", gap: "8px" }}
+        >
           {modeLabel ? (
             <strong>{modeLabel}</strong>
           ) : (
@@ -379,7 +388,10 @@ export function ParticipantWorkspace({
             </article>
           )}
           {error && (
-            <article className="console-entry console-entry--error" role="alert">
+            <article
+              className="console-entry console-entry--error"
+              role="alert"
+            >
               <span>Соединение</span>
               <p>{error}</p>
             </article>
@@ -393,7 +405,10 @@ export function ParticipantWorkspace({
         >
           <label htmlFor="participantCommand">Команда или сообщение</label>
           {showQuickActions && (
-            <div className="participant-console__chips" aria-label="Быстрые команды">
+            <div
+              className="participant-console__chips"
+              aria-label="Быстрые команды"
+            >
               <button
                 type="button"
                 disabled={isBusy}

@@ -59,7 +59,10 @@ export function parseAttemptStatus(value: unknown): AttemptStatus {
 }
 
 export function parseContestSummary(value: unknown): ContestSummary {
-  const record = expectRecord(value, "Сервер вернул некорректные данные контеста.");
+  const record = expectRecord(
+    value,
+    "Сервер вернул некорректные данные контеста.",
+  );
 
   return {
     id: requiredString(record, "contest.id", "id"),
@@ -67,14 +70,21 @@ export function parseContestSummary(value: unknown): ContestSummary {
     status: parseContestStatus(record.status),
     durationMinutes:
       readNumber(record, "durationMinutes", "duration_minutes") ?? 60,
-    participantCount: readNumber(record, "participantCount", "participant_count"),
+    participantCount: readNumber(
+      record,
+      "participantCount",
+      "participant_count",
+    ),
     createdAt: readString(record, "createdAt", "created_at"),
     publishedAt: readNullableString(record, "publishedAt", "published_at"),
   };
 }
 
 export function parseParticipant(value: unknown): ParticipantSummary {
-  const record = expectRecord(value, "Сервер вернул некорректные данные участника.");
+  const record = expectRecord(
+    value,
+    "Сервер вернул некорректные данные участника.",
+  );
 
   return {
     id: requiredString(record, "participant.id", "id"),
@@ -102,7 +112,9 @@ export function parseEnrollment(value: unknown): EnrollmentSummary {
   );
 
   const participant =
-    record.participant === undefined ? undefined : parseParticipant(record.participant);
+    record.participant === undefined
+      ? undefined
+      : parseParticipant(record.participant);
   const participantId =
     readString(record, "participantId", "participant_id") ?? participant?.id;
   if (!participantId) {
@@ -111,7 +123,12 @@ export function parseEnrollment(value: unknown): EnrollmentSummary {
 
   return {
     id: requiredString(record, "enrollment.id", "id"),
-    contestId: requiredString(record, "enrollment.contestId", "contestId", "contest_id"),
+    contestId: requiredString(
+      record,
+      "enrollment.contestId",
+      "contestId",
+      "contest_id",
+    ),
     participantId,
     participant,
     status: parseEnrollmentStatus(record.status),
@@ -120,7 +137,10 @@ export function parseEnrollment(value: unknown): EnrollmentSummary {
 }
 
 export function parseAttempt(value: unknown): AttemptSummary {
-  const record = expectRecord(value, "Сервер вернул некорректные данные попытки.");
+  const record = expectRecord(
+    value,
+    "Сервер вернул некорректные данные попытки.",
+  );
 
   return {
     id: requiredString(record, "attempt.id", "id"),

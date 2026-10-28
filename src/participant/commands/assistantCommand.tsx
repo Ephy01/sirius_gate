@@ -9,8 +9,7 @@ export function assistantMessage(run: CommandRun) {
       "system",
       run.assistantOffReply ?? (
         <>
-          Чтобы сохранить решение, начните сообщение с{" "}
-          <code>/answer</code>.
+          Чтобы сохранить решение, начните сообщение с <code>/answer</code>.
         </>
       ),
     );

@@ -102,14 +102,13 @@ async function submitOperation(run: CommandRun, opId: string) {
     transition.advanced ? (
       <>
         {transition.message ?? "Задача завершена."} Открыта задача{" "}
-        <TaskNumber ordinal={transition.ordinal} />
-        .
+        <TaskNumber ordinal={transition.ordinal} />.
       </>
     ) : (
-      transition.message ??
+      (transition.message ??
         (transition.accepted
           ? `Операция ${opId} применена.`
-          : `Операцию ${opId} применить нельзя.`)
+          : `Операцию ${opId} применить нельзя.`))
     ),
   );
 }

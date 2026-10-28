@@ -9,7 +9,9 @@ import {
 } from "./auth";
 
 export function useAccessSession() {
-  const [session, setSession] = useState<AccessSession | null>(() => loadAccessSession());
+  const [session, setSession] = useState<AccessSession | null>(() =>
+    loadAccessSession(),
+  );
   const [path, setPath] = useState(() => window.location.pathname);
 
   useEffect(() => {
@@ -18,11 +20,9 @@ export function useAccessSession() {
     return () => window.removeEventListener("popstate", handleHistoryChange);
   }, []);
 
-  const expectedPath = session
-    ? session.role === "organizer"
-      ? "/organizer"
-      : "/contest"
-    : "/";
+  let expectedPath = "/";
+  if (session?.role === "organizer") expectedPath = "/organizer";
+  if (session?.role === "participant") expectedPath = "/contest";
 
   useEffect(() => {
     if (path === expectedPath) return;

@@ -6,7 +6,6 @@ import logging
 from dataclasses import dataclass
 from typing import Any
 
-from app.task_support import blocks
 from app.task_support.family import TaskFamily
 
 from ..models import TaskInstance, TaskInteraction
@@ -26,10 +25,6 @@ def _scalar_fields(public_state: dict[str, Any]) -> dict[str, Any]:
     """Fallback for families without their own context: scalar public fields only."""
 
     return {key: value for key, value in public_state.items() if isinstance(value, (str, int, float, bool))}
-
-
-def _default_view(public_state: dict[str, Any]):
-    return blocks.for_assistant if public_state.get('kind') == blocks.KIND else _scalar_fields
 
 
 def _interaction_history(interactions: list[TaskInteraction]) -> list[dict[str, Any]]:
@@ -54,14 +49,13 @@ def _interaction_history(interactions: list[TaskInteraction]) -> list[dict[str, 
 def _visible_state(family: TaskFamily | None, public: dict[str, Any]) -> dict[str, Any]:
     """What the model is told about the task. A family whose own view fails gets the default one."""
 
-    default = _default_view(public)
     if family is None or family.ai_context is None:
-        return default(public)
+        return _scalar_fields(public)
     try:
         return family.ai_context(public)
     except Exception:
         logger.exception('Task family %s failed to build the context for the assistant', family.key)
-        return default(public)
+        return _scalar_fields(public)
 
 
 def build_task_context(task: TaskInstance, interactions: list[TaskInteraction]) -> AiVisibleContext:

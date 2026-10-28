@@ -161,10 +161,16 @@ def list_enrollments(
         .all()
     )
     now = utc_now()
-    codes = [code for enrollment in enrollments for code in enrollment.access_codes]
-    if any([expire_code_if_needed(code, now) for code in codes]):
+    codes_changed = False
+    attempts = []
+    for enrollment in enrollments:
+        attempts.extend(enrollment.attempts)
+        for code in enrollment.access_codes:
+            if expire_code_if_needed(code, now):
+                codes_changed = True
+    if codes_changed:
         session.commit()
-    expire_stale_attempts(session, [attempt for enrollment in enrollments for attempt in enrollment.attempts])
+    expire_stale_attempts(session, attempts)
 
     items = []
     for enrollment in enrollments:

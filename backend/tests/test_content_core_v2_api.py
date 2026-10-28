@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import timedelta
 
 from fastapi.testclient import TestClient
+from helpers import nested_keys
 from sqlalchemy import select
 
 from app.config import Settings
@@ -71,14 +72,6 @@ def prepare_contest(
         for item in codes
     ]
     return contest, tokens
-
-
-def nested_keys(value: object) -> set[str]:
-    if isinstance(value, dict):
-        return set(value) | {key for item in value.values() for key in nested_keys(item)}
-    if isinstance(value, list):
-        return {key for item in value for key in nested_keys(item)}
-    return set()
 
 
 def test_machine_reach_api_is_idempotent_and_freezes_false_impossible(tmp_path):

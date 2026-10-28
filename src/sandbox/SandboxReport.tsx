@@ -3,6 +3,12 @@ import { verdict, type TaskSandboxState } from "./useTaskSandbox";
 /** What is shown above the task: which variant is open and what went wrong. */
 export function SandboxReport({ sandbox }: { sandbox: TaskSandboxState }) {
   const { run, busy, failure } = sandbox;
+  let failureTitle = "Запрос не выполнен";
+  if (failure?.inTaskCode) {
+    failureTitle = "Код задачи завершился ошибкой";
+  } else if (failure?.rejectedState !== undefined) {
+    failureTitle = "Клиент не смог показать состояние задачи";
+  }
 
   return (
     <>
@@ -29,13 +35,7 @@ export function SandboxReport({ sandbox }: { sandbox: TaskSandboxState }) {
           }`}
           role="alert"
         >
-          <strong>
-            {failure.inTaskCode
-              ? "Код задачи завершился ошибкой"
-              : failure.rejectedState !== undefined
-                ? "Клиент не смог показать состояние задачи"
-                : "Запрос не выполнен"}
-          </strong>
+          <strong>{failureTitle}</strong>
           <pre>{failure.message}</pre>
           {failure.rejectedState !== undefined && (
             <details>

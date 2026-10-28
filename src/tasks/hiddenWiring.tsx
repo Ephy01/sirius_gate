@@ -81,12 +81,14 @@ function parseHiddenWiringState(
         const effect = parseLamps(item.effect);
         const lampsAfter = parseLamps(item.lampsAfter ?? item.lamps_after);
         if (!chord || !effect || !lampsAfter) return [];
-        return [{
-          chord,
-          training: item.training === true,
-          effect,
-          lampsAfter,
-        }];
+        return [
+          {
+            chord,
+            training: item.training === true,
+            effect,
+            lampsAfter,
+          },
+        ];
       })
     : [];
 
@@ -126,13 +128,13 @@ function WiringPanelScene({
     chordId !== null && state.ops.some((operation) => operation.id === chordId);
 
   function toggleButton(index: number) {
-    setSelected((currentSelection) =>
-      currentSelection.includes(index)
-        ? currentSelection.filter((value) => value !== index)
-        : currentSelection.length < 2
-          ? [...currentSelection, index]
-          : [currentSelection[1], index],
-    );
+    setSelected((currentSelection) => {
+      if (currentSelection.includes(index)) {
+        return currentSelection.filter((value) => value !== index);
+      }
+      if (currentSelection.length < 2) return [...currentSelection, index];
+      return [currentSelection[1], index];
+    });
   }
 
   return (
@@ -148,7 +150,11 @@ function WiringPanelScene({
         )}
       </div>
 
-      <div className="wiring-panel__buttons" role="group" aria-label="Кнопки панели">
+      <div
+        className="wiring-panel__buttons"
+        role="group"
+        aria-label="Кнопки панели"
+      >
         {Array.from({ length: state.buttonCount }, (_, index) => index + 1).map(
           (button) => (
             <button
@@ -217,8 +223,8 @@ export const hiddenWiring: TaskKind<HiddenWiringPublicState> = {
     <>
       <code>/op b1+b2</code> — нажать комбинацию из двух кнопок
       <br />
-      Кнопки срабатывают только парами; первая проба обучающая
-      и не тратит лимит.
+      Кнопки срабатывают только парами; первая проба обучающая и не тратит
+      лимит.
       <br />
       <code>/hint</code> — платная подсказка: итоговый балл умножается на 0.7
       <br />
@@ -234,18 +240,17 @@ export const hiddenWiring: TaskKind<HiddenWiringPublicState> = {
     ),
     guide: (
       <>
-        Нажимайте комбинации из двух кнопок командой <code>/op b1+b2</code>{" "}
-        или кнопками на панели. Первая проба обучающая и не тратит лимит.
+        Нажимайте комбинации из двух кнопок командой <code>/op b1+b2</code> или
+        кнопками на панели. Первая проба обучающая и не тратит лимит.
       </>
     ),
   }),
   answerGuide: ({ state }) =>
     state.variant === "reach_target" ? null : (
       <>
-        Ответ отправьте в чате (пример:{" "}
-        <code>/answer 1101 0000 1000</code> — три битовые
-        строки по лампам экзаменационных комбинаций, 1 —
-        лампа переключится).
+        Ответ отправьте в чате (пример: <code>/answer 1101 0000 1000</code> —
+        три битовые строки по лампам экзаменационных комбинаций, 1 — лампа
+        переключится).
       </>
     ),
   metaLines: ({ state }) => [

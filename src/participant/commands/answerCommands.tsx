@@ -8,8 +8,7 @@ export function answer(run: CommandRun) {
       "system",
       <>
         После команды нужен текст ответа. Например:{" "}
-        <code>{run.behaviour.answerExample ?? "/answer <ваш ответ>"}</code>
-        .
+        <code>{run.behaviour.answerExample ?? "/answer <ваш ответ>"}</code>.
       </>,
     );
     return;
@@ -31,8 +30,7 @@ async function submitFinalAnswer(run: CommandRun, value: string) {
       (transition.advanced ? (
         <>
           Ответ зафиксирован. Открыта задача{" "}
-          <TaskNumber ordinal={transition.ordinal} />
-          .
+          <TaskNumber ordinal={transition.ordinal} />.
         </>
       ) : (
         "Ответ зафиксирован. Для продолжения используйте /next."
@@ -43,7 +41,10 @@ async function submitFinalAnswer(run: CommandRun, value: string) {
 export function skip(run: CommandRun) {
   if (reportClosedTask(run)) return;
   if (run.parts.length > 0) {
-    run.appendEntry("system", "Команда /skip не принимает дополнительных данных.");
+    run.appendEntry(
+      "system",
+      "Команда /skip не принимает дополнительных данных.",
+    );
     return;
   }
   return skipTask(run);
@@ -57,8 +58,7 @@ async function skipTask(run: CommandRun) {
       (transition.advanced ? (
         <>
           Пропуск зафиксирован. Открыта задача{" "}
-          <TaskNumber ordinal={transition.ordinal} />
-          .
+          <TaskNumber ordinal={transition.ordinal} />.
         </>
       ) : (
         "Пропуск зафиксирован. Для продолжения используйте /next."
@@ -68,7 +68,10 @@ async function skipTask(run: CommandRun) {
 
 export function next(run: CommandRun) {
   if (run.parts.length > 0) {
-    run.appendEntry("system", "Команда /next не принимает дополнительных данных.");
+    run.appendEntry(
+      "system",
+      "Команда /next не принимает дополнительных данных.",
+    );
     return;
   }
   if (run.task.status === "active") {
@@ -87,9 +90,7 @@ async function openNextTask(run: CommandRun) {
     "system",
     transition.message ?? (
       <>
-        Открыта задача{" "}
-        <TaskNumber ordinal={transition.ordinal} />
-        .
+        Открыта задача <TaskNumber ordinal={transition.ordinal} />.
       </>
     ),
   );

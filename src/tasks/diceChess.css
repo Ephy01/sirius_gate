@@ -46,8 +46,8 @@
   position: relative;
   z-index: 1;
   display: block;
-  font-family: "Arial Unicode MS", "Noto Sans Symbols 2", "Segoe UI Symbol",
-    serif;
+  font-family:
+    "Arial Unicode MS", "Noto Sans Symbols 2", "Segoe UI Symbol", serif;
   font-size: clamp(28px, 3.65vw, 57px);
   line-height: 1;
   transform: translateY(-1px);
@@ -62,8 +62,7 @@
 
 .chess-piece--white {
   color: #fff;
-  filter:
-    drop-shadow(0 1px 0 var(--workspace-grape))
+  filter: drop-shadow(0 1px 0 var(--workspace-grape))
     drop-shadow(1px 0 0 var(--workspace-grape))
     drop-shadow(-1px 0 0 var(--workspace-grape))
     drop-shadow(0 -1px 0 var(--workspace-grape))
@@ -188,8 +187,8 @@
 }
 
 .position-die li span {
-  font-family: "Arial Unicode MS", "Noto Sans Symbols 2", "Segoe UI Symbol",
-    serif;
+  font-family:
+    "Arial Unicode MS", "Noto Sans Symbols 2", "Segoe UI Symbol", serif;
   font-size: 20px;
   line-height: 0.9;
 }

@@ -108,14 +108,12 @@ def _unreachable_delta(rng: random.Random, vectors: list[int], n: int) -> tuple[
 
 
 def _toggle_ops(vectors: list[int], n: int) -> list[Operation]:
-    return [
-        operation(
-            index,
-            f'Кнопка {index + 1}',
-            {'kind': 'toggle', 'indices': [lamp for lamp, bit in enumerate(_bits(vector, n)) if bit]},
-        )
-        for index, vector in enumerate(vectors)
-    ]
+    operations = []
+    for index, vector in enumerate(vectors):
+        indices = [lamp for lamp, bit in enumerate(_bits(vector, n)) if bit]
+        effect = {'kind': 'toggle', 'indices': indices}
+        operations.append(operation(index, f'Кнопка {index + 1}', effect))
+    return operations
 
 
 def generate_lamps_gf2_task(*, seed: int, difficulty: int) -> tuple[State, State]:

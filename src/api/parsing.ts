@@ -6,7 +6,10 @@ export function isRecord(value: unknown): value is UnknownRecord {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-export function readString(record: UnknownRecord, ...keys: string[]): string | undefined {
+export function readString(
+  record: UnknownRecord,
+  ...keys: string[]
+): string | undefined {
   for (const key of keys) {
     const value = record[key];
     if (typeof value === "string") return value;
@@ -25,7 +28,10 @@ export function readNullableString(
   return undefined;
 }
 
-export function readNumber(record: UnknownRecord, ...keys: string[]): number | undefined {
+export function readNumber(
+  record: UnknownRecord,
+  ...keys: string[]
+): number | undefined {
   for (const key of keys) {
     const value = record[key];
     if (typeof value === "number" && Number.isFinite(value)) return value;
@@ -45,11 +51,13 @@ export function parseList<Item>(
   parseItem: (item: unknown) => Item | null,
 ): Item[] | null {
   if (!Array.isArray(value)) return null;
-  const items = value.flatMap((item): Item[] => {
+  const items: Item[] = [];
+  for (const item of value) {
     const parsed = parseItem(item);
-    return parsed === null ? [] : [parsed];
-  });
-  return items.length === value.length ? items : null;
+    if (parsed === null) return null;
+    items.push(parsed);
+  }
+  return items;
 }
 
 export function expectRecord(value: unknown, message: string): UnknownRecord {
@@ -64,7 +72,10 @@ export function requiredString(
 ): string {
   const value = readString(record, ...keys);
   if (!value) {
-    throw invalidResponse(`Сервер вернул некорректное поле «${label}».`, record);
+    throw invalidResponse(
+      `Сервер вернул некорректное поле «${label}».`,
+      record,
+    );
   }
   return value;
 }

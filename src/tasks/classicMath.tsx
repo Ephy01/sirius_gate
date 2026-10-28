@@ -48,7 +48,10 @@ function parseClassicMathState(
     !submissionTemplate ||
     answerFormat !== "free_response"
   ) {
-    throw invalidResponse("Сервер вернул некорректную классическую задачу.", state);
+    throw invalidResponse(
+      "Сервер вернул некорректную классическую задачу.",
+      state,
+    );
   }
 
   let table: ClassicMathTable | undefined;

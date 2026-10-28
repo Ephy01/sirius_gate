@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import time
 
+from helpers import nested_keys
+
 from app.tasks.registry import interact_task
 from app.tasks.zendo.engine import PROBE_BUDGET
 from app.tasks.zendo.graph import (
@@ -12,14 +14,6 @@ from app.tasks.zendo.graph import (
 )
 from app.tasks.zendo.rule_dsl import compile_truth_masks, enumerate_rules
 from app.tasks.zendo.rule_space import clear_rule_space_cache, get_rule_space
-
-
-def nested_keys(value: object) -> set[str]:
-    if isinstance(value, dict):
-        return set(value) | {key for item in value.values() for key in nested_keys(item)}
-    if isinstance(value, list):
-        return {key for item in value for key in nested_keys(item)}
-    return set()
 
 
 def test_rule_space_is_cached_balanced_and_cheapest_by_truth():

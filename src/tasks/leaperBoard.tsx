@@ -125,6 +125,14 @@ function LeaperBoardScene({
               const isBlocked = blocked.has(key);
               const isCurrent = key === currentKey;
               const isTarget = key === targetKey;
+              let description = "пусто";
+              if (isBlocked) description = "заблокировано";
+              else if (isCurrent) description = "фигура";
+              else if (isTarget) description = "цель";
+
+              let symbol = "";
+              if (isCurrent) symbol = "♞";
+              else if (isTarget) symbol = "✦";
               return (
                 <div
                   className={[
@@ -136,18 +144,10 @@ function LeaperBoardScene({
                     .filter(Boolean)
                     .join(" ")}
                   role="gridcell"
-                  aria-label={`Строка ${row + 1}, столбец ${col + 1}: ${
-                    isBlocked
-                      ? "заблокировано"
-                      : isCurrent
-                        ? "фигура"
-                        : isTarget
-                          ? "цель"
-                          : "пусто"
-                  }`}
+                  aria-label={`Строка ${row + 1}, столбец ${col + 1}: ${description}`}
                   key={key}
                 >
-                  {isCurrent ? "♞" : isTarget ? "✦" : ""}
+                  {symbol}
                 </div>
               );
             })}

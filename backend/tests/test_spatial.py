@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from helpers import nested_keys
+
 from app.tasks.fold_punch import (
     SHEET_SIZE,
     evaluate_fold_punch_answer,
@@ -10,16 +12,6 @@ from app.tasks.fold_punch import (
 )
 
 FORBIDDEN_PUBLIC_KEYS = {'expected_holes', 'punched_holes', 'correct_option', 'private_state', 'seed'}
-
-
-def _nested_keys(value: object) -> set[str]:
-    if isinstance(value, dict):
-        return set(value) | {
-            nested_key for nested_value in value.values() for nested_key in _nested_keys(nested_value)
-        }
-    if isinstance(value, list):
-        return {nested_key for item in value for nested_key in _nested_keys(item)}
-    return set()
 
 
 def _forward_brute_force(folds: list[tuple[str, str]], holes: set[tuple[int, int]]) -> set[tuple[int, int]]:
@@ -71,7 +63,7 @@ def test_fold_punch_is_deterministic_and_does_not_leak():
         for difficulty in (1, 3, 4, 5):
             public, private = generate_fold_punch_task(seed=seed, difficulty=difficulty)
             assert (public, private) == generate_fold_punch_task(seed=seed, difficulty=difficulty)
-            assert _nested_keys(public).isdisjoint(FORBIDDEN_PUBLIC_KEYS)
+            assert nested_keys(public).isdisjoint(FORBIDDEN_PUBLIC_KEYS)
             fold_axes = [fold['axis'] for fold in public['folds']]
             if difficulty >= 4:
                 assert fold_axes[-1] == 'diagonal'

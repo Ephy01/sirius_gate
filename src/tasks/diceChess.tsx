@@ -87,12 +87,12 @@ function isChessBoardCell(
 
 function parseDiceDefinition(value: unknown): DiceDefinition | null {
   if (!isRecord(value)) return null;
-  const faces: unknown[] =
-    typeof value.faces === "string"
-      ? Array.from(value.faces)
-      : Array.isArray(value.faces)
-        ? value.faces
-        : [];
+  let faces: unknown[] = [];
+  if (typeof value.faces === "string") {
+    faces = Array.from(value.faces);
+  } else if (Array.isArray(value.faces)) {
+    faces = value.faces;
+  }
   if (faces.length !== 6 || !faces.every(isChessPieceSymbol)) return null;
   return {
     id: readString(value, "id") ?? "die-1",

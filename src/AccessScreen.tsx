@@ -5,7 +5,11 @@ import { ArrowIcon, Brand } from "./components";
 
 type Authenticate = (code: string) => Promise<void>;
 
-export function AccessScreen({ onAuthenticate }: { onAuthenticate: Authenticate }) {
+export function AccessScreen({
+  onAuthenticate,
+}: {
+  onAuthenticate: Authenticate;
+}) {
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -55,7 +59,9 @@ export function AccessScreen({ onAuthenticate }: { onAuthenticate: Authenticate 
             <h2 id="gateTitle">Введите код доступа</h2>
 
             <form className="access-form" onSubmit={submitAccess} noValidate>
-              <div className={`access-input ${error ? "access-input--error" : ""}`}>
+              <div
+                className={`access-input ${error ? "access-input--error" : ""}`}
+              >
                 <span aria-hidden="true">SG</span>
                 <input
                   ref={inputRef}
@@ -82,7 +88,11 @@ export function AccessScreen({ onAuthenticate }: { onAuthenticate: Authenticate 
               <p className="field-error" id="accessError" role="alert">
                 {error}
               </p>
-              <button className="primary-action" type="submit" disabled={busy || !code.trim()}>
+              <button
+                className="primary-action"
+                type="submit"
+                disabled={busy || !code.trim()}
+              >
                 <span>{busy ? "Проверяем код…" : "Продолжить"}</span>
                 <ArrowIcon />
               </button>

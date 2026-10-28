@@ -13,20 +13,12 @@ function Evaluation({ evaluation }: { evaluation: UnknownRecord | null }) {
       </p>
     );
   }
-  const { correct } = evaluation;
+  let verdictClass = "sandbox-verdict";
+  if (evaluation.correct === true) verdictClass += " sandbox-verdict--correct";
+  if (evaluation.correct === false) verdictClass += " sandbox-verdict--wrong";
   return (
     <>
-      <p
-        className={`sandbox-verdict${
-          correct === true
-            ? " sandbox-verdict--correct"
-            : correct === false
-              ? " sandbox-verdict--wrong"
-              : ""
-        }`}
-      >
-        {verdict(evaluation)}
-      </p>
+      <p className={verdictClass}>{verdict(evaluation)}</p>
       <Json value={evaluation} />
     </>
   );
@@ -35,7 +27,10 @@ function Evaluation({ evaluation }: { evaluation: UnknownRecord | null }) {
 export function DiagnosticsPanel({ run }: { run: SandboxRun | null }) {
   if (!run) return null;
   return (
-    <section className="sandbox-diagnostics" aria-label="Данные для проверки задачи">
+    <section
+      className="sandbox-diagnostics"
+      aria-label="Данные для проверки задачи"
+    >
       <article className="sandbox-card">
         <h2>Эталон</h2>
         {run.state.referenceAnswer === null ? (

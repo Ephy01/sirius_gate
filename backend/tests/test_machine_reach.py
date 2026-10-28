@@ -3,6 +3,7 @@ from __future__ import annotations
 from copy import deepcopy
 
 import pytest
+from helpers import nested_keys
 
 from app.tasks import derive_task_seed, evaluate_task, generate_task
 from app.tasks.machine_reach import (
@@ -36,14 +37,6 @@ FORBIDDEN_PUBLIC_KEYS = {
 }
 
 
-def _nested_keys(value: object) -> set[str]:
-    if isinstance(value, dict):
-        return set(value) | {key for nested in value.values() for key in _nested_keys(nested)}
-    if isinstance(value, list):
-        return {key for nested in value for key in _nested_keys(nested)}
-    return set()
-
-
 def _first_seed(sub_kind: str, *, reachable: bool) -> int:
     for seed in range(8):
         public, private = generate_machine_reach_task(seed=seed, difficulty=3, sub_kind=sub_kind)
@@ -68,7 +61,7 @@ def test_generators_are_deterministic_private_and_solver_checked(sub_kind: str):
             assert private['family'] == FAMILY_KEY
             assert private['generator_version'] == GENERATOR_VERSION
             assert private['difficulty'] == difficulty
-            assert _nested_keys(public).isdisjoint(FORBIDDEN_PUBLIC_KEYS)
+            assert nested_keys(public).isdisjoint(FORBIDDEN_PUBLIC_KEYS)
             assert validate_machine_instance(public_state=public, private_state=private)
 
             if private['reachable']:

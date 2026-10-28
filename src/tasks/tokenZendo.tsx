@@ -69,7 +69,10 @@ function parseTokenZendoState(
   };
 }
 
-const TOKEN_COLOR_STYLES: Record<TokenCard["color"], { fill: string; label: string }> = {
+const TOKEN_COLOR_STYLES: Record<
+  TokenCard["color"],
+  { fill: string; label: string }
+> = {
   R: { fill: "#e5857b", label: "красная" },
   G: { fill: "#4f9d79", label: "зелёная" },
   B: { fill: "#4bbecf", label: "синяя" },
@@ -99,10 +102,7 @@ function TokenShelfScene({
             onProbe={onProbe}
             key={cardId}
           >
-            <ol
-              className="token-card__shelf"
-              aria-label={`Карточка ${cardId}`}
-            >
+            <ol className="token-card__shelf" aria-label={`Карточка ${cardId}`}>
               {tokens.map((token, index) => (
                 <li
                   className={`token-chip token-chip--${token.color.toLowerCase()}`}
